@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "s20.json",
+  "title": "S20 구역 토폴로지 + 예시 흐름",
+  "description": "도식형 레이아웃. 글자 표기는 두 가지만 쓴다: **강조**, 줄바꿈(\\n). HTML은 쓰지 않는다. 글자 수 한도는 한글 기준이며 영문·숫자는 약 0.6자, 공백은 약 0.3자로 센다(x-maxWidth, x-maxLines).",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "const": "s20"
+    },
+    "eyebrow": {
+      "type": "string",
+      "description": "쪽 머리말. 예: 01 · 개요 (최대 24자)",
+      "x-maxWidth": 24
+    },
+    "title": {
+      "type": "string",
+      "description": "쪽 제목. **강조** 표기 가능 (최대 30자)",
+      "x-maxWidth": 30
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "제목 아래 한 줄 설명 (최대 60자)",
+      "x-maxWidth": 60
+    },
+    "zones": {
+      "type": "array",
+      "description": "왼쪽에서 오른쪽으로 놓이는 구역. 이웃한 구역의 상자끼리 선으로 잇는다 (3~4개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "구역 위 작은 글. 예: FIELD, 1구역 (최대 9자)",
+            "x-maxWidth": 9
+          },
+          "title": {
+            "type": "string",
+            "description": "구역 이름 (최대 10자)",
+            "x-maxWidth": 10
+          },
+          "metric": {
+            "type": "string",
+            "description": "구역 오른쪽 위 꼬리표. 예: 7대 (최대 6자)",
+            "x-maxWidth": 6
+          },
+          "next": {
+            "type": "boolean",
+            "description": "true면 아직인 구역(점선). 마지막 구역에만 쓴다"
+          },
+          "nodes": {
+            "type": "array",
+            "description": "구역 안 상자. 위에서 아래로 놓인다 (1~4개)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "이름 (최대 10자)",
+                  "x-maxWidth": 10
+                },
+                "desc": {
+                  "type": "string",
+                  "description": "설명 (최대 13자)",
+                  "x-maxWidth": 13
+                },
+                "key": {
+                  "type": "boolean",
+                  "description": "true면 진한 색으로 강조한다. 쪽 전체에서 한 상자만"
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 4
+          },
+          "note": {
+            "type": "string",
+            "description": "구역 아래 풀이 한 줄. **강조** 표기 가능 (최대 15자)",
+            "x-maxWidth": 15
+          }
+        },
+        "required": [
+          "title",
+          "nodes"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 4
+    },
+    "journey": {
+      "type": "object",
+      "description": "아래쪽 띠: 예시 하나가 구역을 지나며 바뀌는 모습",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "띠 이름. 예: 값의 변화 (최대 2줄, 한 줄 6자. 줄바꿈은 \\n)",
+          "x-maxWidth": 6,
+          "x-maxLines": 2
+        },
+        "steps": {
+          "type": "array",
+          "description": "예시 하나가 바뀌는 차례 (3~5개)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "description": "보기 값 (최대 10자)",
+                "x-maxWidth": 10
+              },
+              "desc": {
+                "type": "string",
+                "description": "설명 (최대 12자)",
+                "x-maxWidth": 12
+              },
+              "key": {
+                "type": "boolean",
+                "description": "true면 강조"
+              }
+            },
+            "required": [
+              "value",
+              "desc"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 5
+        }
+      },
+      "required": [
+        "title",
+        "steps"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "layout",
+    "title",
+    "zones"
+  ],
+  "additionalProperties": false
+}

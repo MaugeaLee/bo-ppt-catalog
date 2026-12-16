@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "s5.json",
+  "title": "S5 진행선 + 단계 카드",
+  "description": "도식형 레이아웃. 글자 표기는 두 가지만 쓴다: **강조**, 줄바꿈(\\n). HTML은 쓰지 않는다. 글자 수 한도는 한글 기준이며 영문·숫자는 약 0.6자, 공백은 약 0.3자로 센다(x-maxWidth, x-maxLines).",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "const": "s5"
+    },
+    "eyebrow": {
+      "type": "string",
+      "description": "쪽 머리말. 예: 01 · 개요 (최대 24자)",
+      "x-maxWidth": 24
+    },
+    "title": {
+      "type": "string",
+      "description": "쪽 제목. **강조** 표기 가능 (최대 30자)",
+      "x-maxWidth": 30
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "제목 아래 한 줄 설명 (최대 60자)",
+      "x-maxWidth": 60
+    },
+    "steps": {
+      "type": "array",
+      "description": "순서대로 놓이는 단계 (7개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "icon": {
+            "type": "string",
+            "enum": [
+              "robot",
+              "amr",
+              "plc",
+              "down",
+              "cpu",
+              "server",
+              "hub",
+              "db",
+              "archive",
+              "monitor",
+              "spark",
+              "swap",
+              "eye",
+              "route",
+              "check",
+              "arrow",
+              "photo"
+            ],
+            "description": "아이콘 이름"
+          },
+          "title": {
+            "type": "string",
+            "description": "단계 이름 (최대 6자)",
+            "x-maxWidth": 6
+          },
+          "desc": {
+            "type": "string",
+            "description": "단계 설명 (최대 2줄, 한 줄 9자. 줄바꿈은 \\n)",
+            "x-maxWidth": 9,
+            "x-maxLines": 2
+          },
+          "done": {
+            "type": "boolean",
+            "description": "true면 끝난 단계(채운 카드), false면 아직인 단계(점선 카드)"
+          },
+          "status": {
+            "type": "string",
+            "description": "상태 꼬리표. 예: 운영, 대기 (최대 5자)",
+            "x-maxWidth": 5
+          },
+          "note": {
+            "type": "string",
+            "description": "아직인 이유. done이 false일 때만 쓴다 (최대 10자)",
+            "x-maxWidth": 10
+          }
+        },
+        "required": [
+          "icon",
+          "title",
+          "desc",
+          "done",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "metrics": {
+      "type": "array",
+      "description": "아래쪽 수치 카드 (3개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "큰 숫자 (최대 4자)",
+            "x-maxWidth": 4
+          },
+          "unit": {
+            "type": "string",
+            "description": "단위 (최대 3자)",
+            "x-maxWidth": 3
+          },
+          "label": {
+            "type": "string",
+            "description": "숫자가 뜻하는 것 (최대 9자)",
+            "x-maxWidth": 9
+          },
+          "desc": {
+            "type": "string",
+            "description": "덧붙이는 설명 (최대 12자)",
+            "x-maxWidth": 12
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 3
+    }
+  },
+  "required": [
+    "layout",
+    "title",
+    "steps",
+    "metrics"
+  ],
+  "additionalProperties": false
+}

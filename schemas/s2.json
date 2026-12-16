@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "s2.json",
+  "title": "S2 좌우 대비 + 큰 숫자",
+  "description": "도식형 레이아웃. 글자 표기는 두 가지만 쓴다: **강조**, 줄바꿈(\\n). HTML은 쓰지 않는다. 글자 수 한도는 한글 기준이며 영문·숫자는 약 0.6자, 공백은 약 0.3자로 센다(x-maxWidth, x-maxLines).",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "const": "s2"
+    },
+    "eyebrow": {
+      "type": "string",
+      "description": "쪽 머리말. 예: 01 · 개요 (최대 24자)",
+      "x-maxWidth": 24
+    },
+    "title": {
+      "type": "string",
+      "description": "쪽 제목. **강조** 표기 가능 (최대 30자)",
+      "x-maxWidth": 30
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "제목 아래 한 줄 설명 (최대 60자)",
+      "x-maxWidth": 60
+    },
+    "before": {
+      "type": "object",
+      "description": "왼쪽: 이전 모습. 흐리게 그린다",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "왼쪽 상자 제목 (최대 11자)",
+          "x-maxWidth": 11
+        },
+        "nodes": {
+          "type": "array",
+          "description": "왼쪽에서 오른쪽으로 이어지는 상자 (4개)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "이름 (최대 5자)",
+                "x-maxWidth": 5
+              },
+              "desc": {
+                "type": "string",
+                "description": "설명 (최대 7자)",
+                "x-maxWidth": 7
+              }
+            },
+            "required": [
+              "title",
+              "desc"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "note": {
+          "type": "string",
+          "description": "마지막 상자에서 첫 상자로 돌아오는 점선의 이름 (최대 13자)",
+          "x-maxWidth": 13
+        },
+        "chips": {
+          "type": "array",
+          "description": "아래쪽 특징 꼬리표 (2개)",
+          "items": {
+            "type": "string",
+            "description": "특징 (최대 10자)",
+            "x-maxWidth": 10
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "title",
+        "nodes",
+        "chips"
+      ],
+      "additionalProperties": false
+    },
+    "after": {
+      "type": "object",
+      "description": "오른쪽: 지금 모습",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "오른쪽 상자 제목 (최대 11자)",
+          "x-maxWidth": 11
+        },
+        "nodes": {
+          "type": "array",
+          "description": "왼쪽에서 오른쪽으로 이어지는 상자. 마지막 상자를 강조한다 (3개)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "이름 (최대 5자)",
+                "x-maxWidth": 5
+              },
+              "desc": {
+                "type": "string",
+                "description": "설명 (최대 6자)",
+                "x-maxWidth": 6
+              }
+            },
+            "required": [
+              "title",
+              "desc"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "outputs": {
+          "type": "array",
+          "description": "마지막 상자에서 갈라져 나가는 상자 (3개)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "이름 (최대 6자)",
+                "x-maxWidth": 6
+              },
+              "alt": {
+                "type": "boolean",
+                "description": "true면 두 번째 강조색으로 그린다"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "note": {
+          "type": "string",
+          "description": "마지막 상자에서 첫 상자로 돌아오는 점선의 이름 (최대 11자)",
+          "x-maxWidth": 11
+        },
+        "chips": {
+          "type": "array",
+          "description": "아래쪽 특징 꼬리표 (3개)",
+          "items": {
+            "type": "string",
+            "description": "특징 (최대 8자)",
+            "x-maxWidth": 8
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "title",
+        "nodes",
+        "outputs",
+        "chips"
+      ],
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "array",
+      "description": "아래쪽 수치 카드 (4개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "큰 숫자 (최대 3자)",
+            "x-maxWidth": 3
+          },
+          "unit": {
+            "type": "string",
+            "description": "단위 (최대 2자)",
+            "x-maxWidth": 2
+          },
+          "label": {
+            "type": "string",
+            "description": "숫자가 뜻하는 것 (최대 6자)",
+            "x-maxWidth": 6
+          },
+          "desc": {
+            "type": "string",
+            "description": "덧붙이는 설명 (최대 9자)",
+            "x-maxWidth": 9
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 4,
+      "maxItems": 4
+    }
+  },
+  "required": [
+    "layout",
+    "title",
+    "before",
+    "after",
+    "metrics"
+  ],
+  "additionalProperties": false
+}

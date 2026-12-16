@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "s24.json",
+  "title": "S24 목표 카드 + 일정 칸",
+  "description": "보고형 레이아웃. 글자 표기는 두 가지만 쓴다: **강조**, 줄바꿈(\\n). HTML은 쓰지 않는다. 글자 수 한도는 한글 기준이며 영문·숫자는 약 0.6자, 공백은 약 0.3자로 센다(x-maxWidth, x-maxLines).",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "const": "s24"
+    },
+    "eyebrow": {
+      "type": "string",
+      "description": "쪽 머리말. 예: 01 · 개요 (최대 24자)",
+      "x-maxWidth": 24
+    },
+    "title": {
+      "type": "string",
+      "description": "결론 제목. 이 쪽이 말하는 한 문장을 그대로 쓴다. **강조** 표기 가능 (최대 2줄, 한 줄 30자. 줄바꿈은 \\n)",
+      "x-maxWidth": 30,
+      "x-maxLines": 2
+    },
+    "goals": {
+      "type": "array",
+      "description": "목표 카드. 번호는 자동으로 붙는다. 3개면 첫 목표를 왼쪽에 크게 그린다 (2~3개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "목표 이름 (최대 22자)",
+            "x-maxWidth": 22
+          },
+          "desc": {
+            "type": "string",
+            "description": "목표 설명 (최대 2줄, 한 줄 20자. 줄바꿈은 \\n)",
+            "x-maxWidth": 20,
+            "x-maxLines": 2
+          },
+          "now": {
+            "type": "string",
+            "description": "지금 수준. 예: 지금은 손으로 정리 (최대 16자)",
+            "x-maxWidth": 16
+          },
+          "target": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "description": "목표 수치와 시점 (최대 24자)",
+                "x-maxWidth": 24
+              },
+              "todo": {
+                "type": "boolean",
+                "description": "true면 자료에 없어서 이용자가 나중에 채울 자리다. 점선 칸에 '입력 필요'를 붙여 그린다. 글에는 무엇을 채울지 쓴다"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "pic": {
+            "type": "string",
+            "enum": [
+              "network",
+              "signal",
+              "slice",
+              "growth"
+            ],
+            "description": "작은 그림. network=한 곳에 모인 모양에서 서로 이어진 모양으로, signal=켜고 끄는 신호에서 연속 값으로, slice=긴 기록에서 한 구간 잘라 내기, growth=커지는 막대"
+          },
+          "picLabel": {
+            "type": "string",
+            "description": "그림 아래 글 (최대 10자)",
+            "x-maxWidth": 10
+          }
+        },
+        "required": [
+          "title",
+          "desc"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 3
+    },
+    "plans": {
+      "type": "array",
+      "description": "목표 아래 일정 칸 (1~2개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "칸 이름. 예: 상반기 (최대 6자)",
+            "x-maxWidth": 6
+          },
+          "text": {
+            "type": "string",
+            "description": "일정이나 할 일 (최대 26자)",
+            "x-maxWidth": 26
+          },
+          "todo": {
+            "type": "boolean",
+            "description": "true면 자료에 없어서 이용자가 나중에 채울 자리다. 점선 칸에 '입력 필요'를 붙여 그린다. 글에는 무엇을 채울지 쓴다"
+          }
+        },
+        "required": [
+          "label",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 2
+    },
+    "ask": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "맨 아래 띠. 듣는 사람에게 요청할 것이나 맺는 말 (최대 50자)",
+          "x-maxWidth": 50
+        },
+        "todo": {
+          "type": "boolean",
+          "description": "true면 자료에 없어서 이용자가 나중에 채울 자리다. 점선 칸에 '입력 필요'를 붙여 그린다. 글에는 무엇을 채울지 쓴다"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "layout",
+    "title",
+    "goals"
+  ],
+  "additionalProperties": false
+}

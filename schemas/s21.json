@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "s21.json",
+  "title": "S21 흐름도 + 표식 설명",
+  "description": "보고형 레이아웃. 글자 표기는 두 가지만 쓴다: **강조**, 줄바꿈(\\n). HTML은 쓰지 않는다. 글자 수 한도는 한글 기준이며 영문·숫자는 약 0.6자, 공백은 약 0.3자로 센다(x-maxWidth, x-maxLines).",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "const": "s21"
+    },
+    "eyebrow": {
+      "type": "string",
+      "description": "쪽 머리말. 예: 01 · 개요 (최대 24자)",
+      "x-maxWidth": 24
+    },
+    "title": {
+      "type": "string",
+      "description": "결론 제목. 이 쪽이 말하는 한 문장을 그대로 쓴다. **강조** 표기 가능 (최대 2줄, 한 줄 30자. 줄바꿈은 \\n)",
+      "x-maxWidth": 30,
+      "x-maxLines": 2
+    },
+    "stats": {
+      "type": "array",
+      "description": "도식 위에 놓는 숫자 (1~3개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "큰 숫자. 예: 7종 (최대 5자)",
+            "x-maxWidth": 5
+          },
+          "label": {
+            "type": "string",
+            "description": "숫자가 뜻하는 것 (최대 8자)",
+            "x-maxWidth": 8
+          },
+          "stage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6,
+            "description": "몇 번째 단계 위에 놓을지"
+          }
+        },
+        "required": [
+          "value",
+          "label",
+          "stage"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 3
+    },
+    "stages": {
+      "type": "array",
+      "description": "왼쪽에서 오른쪽으로 흐르는 단계. 이웃한 단계의 상자끼리 선으로 잇는다 (3~6개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "묶음 이름. 쓰면 상자들을 이름 붙은 큰 상자 하나에 담는다 (최대 9자)",
+            "x-maxWidth": 9
+          },
+          "items": {
+            "type": "array",
+            "description": "이 단계의 상자. 위에서 아래로 놓인다 (1~4개)",
+            "items": {
+              "type": "string",
+              "description": "상자 이름 (최대 7자)",
+              "x-maxWidth": 7
+            },
+            "minItems": 1,
+            "maxItems": 4
+          },
+          "key": {
+            "type": "boolean",
+            "description": "true면 진한 색으로 강조한다"
+          },
+          "round": {
+            "type": "boolean",
+            "description": "true면 원으로 그린다. 상자가 하나이고 여러 곳을 잇는 중심(중계)일 때만 쓴다"
+          },
+          "note": {
+            "type": "string",
+            "description": "단계 아래 작은 설명. 예: 통신 방식 (최대 11자)",
+            "x-maxWidth": 11
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 6
+    },
+    "marks": {
+      "type": "array",
+      "description": "아래 설명 카드. A, B, C가 차례로 붙는다. from과 to를 쓰면 도식 위 그 구간에도 같은 글자를 단다 (2~3개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "표식 이름 (최대 13자)",
+            "x-maxWidth": 13
+          },
+          "desc": {
+            "type": "string",
+            "description": "표식 설명 (최대 2줄, 한 줄 20자. 줄바꿈은 \\n)",
+            "x-maxWidth": 20,
+            "x-maxLines": 2
+          },
+          "from": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6,
+            "description": "도식에서 이 표식이 가리키는 첫 단계 번호"
+          },
+          "to": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6,
+            "description": "도식에서 이 표식이 가리키는 끝 단계 번호"
+          }
+        },
+        "required": [
+          "title",
+          "desc"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 3
+    },
+    "back": {
+      "type": "string",
+      "description": "마지막 단계에서 첫 단계로 돌아오는 점선의 이름. 예: 되먹임 제어 (최대 20자)",
+      "x-maxWidth": 20
+    },
+    "footnote": {
+      "type": "string",
+      "description": "쪽 맨 아래 작은 글. 기준 날짜나 단서 (최대 60자)",
+      "x-maxWidth": 60
+    }
+  },
+  "required": [
+    "layout",
+    "title",
+    "stages",
+    "marks"
+  ],
+  "additionalProperties": false
+}

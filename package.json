@@ -1,0 +1,18 @@
+{
+  "name": "bo-ppt-catalog",
+  "version": "0.1.0",
+  "description": "발표자료 디자인 컨셉·레이아웃 카탈로그와, 내용 JSON을 슬라이드로 바꾸는 변환기",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "catalog": "node scripts/build_catalog.js",
+    "catalog:html": "node scripts/build_catalog.js nocap",
+    "deck": "node scripts/build_deck.js",
+    "schemas": "node scripts/build_schemas.js",
+    "prompt": "node scripts/build_prompt.js",
+    "serve": "node scripts/serve.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

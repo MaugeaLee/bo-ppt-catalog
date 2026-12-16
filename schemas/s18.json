@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "s18.json",
+  "title": "S18 진행 범위 + 단계 카드",
+  "description": "도식형 레이아웃. 글자 표기는 두 가지만 쓴다: **강조**, 줄바꿈(\\n). HTML은 쓰지 않는다. 글자 수 한도는 한글 기준이며 영문·숫자는 약 0.6자, 공백은 약 0.3자로 센다(x-maxWidth, x-maxLines).",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "const": "s18"
+    },
+    "eyebrow": {
+      "type": "string",
+      "description": "쪽 머리말. 예: 01 · 개요 (최대 24자)",
+      "x-maxWidth": 24
+    },
+    "title": {
+      "type": "string",
+      "description": "쪽 제목. **강조** 표기 가능 (최대 30자)",
+      "x-maxWidth": 30
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "제목 아래 한 줄 설명 (최대 60자)",
+      "x-maxWidth": 60
+    },
+    "progress": {
+      "type": "object",
+      "description": "카드 위 진행선. state가 next가 아닌 카드까지를 끝난 범위로 그린다",
+      "properties": {
+        "done": {
+          "type": "string",
+          "description": "끝난 범위 끝에 붙는 깃발. 예: 여기까지 완료 (최대 9자)",
+          "x-maxWidth": 9
+        },
+        "next": {
+          "type": "string",
+          "description": "아직인 범위에 붙는 글. 예: 다음 단계 (최대 6자)",
+          "x-maxWidth": 6
+        }
+      },
+      "required": [
+        "done"
+      ],
+      "additionalProperties": false
+    },
+    "cards": {
+      "type": "array",
+      "description": "왼쪽에서 오른쪽으로 놓이는 카드. next 카드는 끝에 둔다 (3~4개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "icon": {
+            "type": "string",
+            "enum": [
+              "robot",
+              "amr",
+              "plc",
+              "down",
+              "cpu",
+              "server",
+              "hub",
+              "db",
+              "archive",
+              "monitor",
+              "spark",
+              "swap",
+              "eye",
+              "route",
+              "check",
+              "arrow",
+              "photo"
+            ],
+            "description": "아이콘 이름"
+          },
+          "title": {
+            "type": "string",
+            "description": "카드 제목 (최대 6자)",
+            "x-maxWidth": 6
+          },
+          "desc": {
+            "type": "string",
+            "description": "제목 아래 한 줄 (최대 8자)",
+            "x-maxWidth": 8
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "done",
+              "key",
+              "next"
+            ],
+            "description": "카드 상태. done=끝난 단계(흰 카드), key=가장 강조할 단계(진한 카드, 한 장만), next=아직인 단계(점선 카드)"
+          },
+          "items": {
+            "type": "array",
+            "description": "카드 안 항목 (2~4개)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "이름 (최대 9자)",
+                  "x-maxWidth": 9
+                },
+                "desc": {
+                  "type": "string",
+                  "description": "설명 (최대 10자)",
+                  "x-maxWidth": 10
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2,
+            "maxItems": 4
+          },
+          "link": {
+            "type": "string",
+            "description": "다음 카드로 가는 연결의 이름. 마지막 카드에는 쓰지 않는다 (최대 2줄, 한 줄 5자. 줄바꿈은 \\n)",
+            "x-maxWidth": 5,
+            "x-maxLines": 2
+          }
+        },
+        "required": [
+          "icon",
+          "title",
+          "desc",
+          "state",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 4
+    },
+    "metrics": {
+      "type": "array",
+      "description": "아래쪽 수치 카드 (3~4개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "큰 숫자 (최대 3자)",
+            "x-maxWidth": 3
+          },
+          "unit": {
+            "type": "string",
+            "description": "단위 (최대 2자)",
+            "x-maxWidth": 2
+          },
+          "label": {
+            "type": "string",
+            "description": "숫자가 뜻하는 것 (최대 6자)",
+            "x-maxWidth": 6
+          },
+          "desc": {
+            "type": "string",
+            "description": "덧붙이는 설명 (최대 9자)",
+            "x-maxWidth": 9
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 4
+    },
+    "footer": {
+      "type": "object",
+      "description": "바닥글",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "바닥글 왼쪽 글 (최대 60자)",
+          "x-maxWidth": 60
+        },
+        "page": {
+          "type": "string",
+          "description": "쪽 번호. 예: 02 / 10 (최대 8자)",
+          "x-maxWidth": 8
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "layout",
+    "title",
+    "cards",
+    "metrics"
+  ],
+  "additionalProperties": false
+}

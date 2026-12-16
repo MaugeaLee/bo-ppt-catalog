@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "s17.json",
+  "title": "S17 단계 열 + 연결 띠",
+  "description": "도식형 레이아웃. 글자 표기는 두 가지만 쓴다: **강조**, 줄바꿈(\\n). HTML은 쓰지 않는다. 글자 수 한도는 한글 기준이며 영문·숫자는 약 0.6자, 공백은 약 0.3자로 센다(x-maxWidth, x-maxLines).",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "const": "s17"
+    },
+    "eyebrow": {
+      "type": "string",
+      "description": "쪽 머리말. 예: 01 · 개요 (최대 24자)",
+      "x-maxWidth": 24
+    },
+    "title": {
+      "type": "string",
+      "description": "쪽 제목. **강조** 표기 가능 (최대 30자)",
+      "x-maxWidth": 30
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "제목 아래 한 줄 설명 (최대 60자)",
+      "x-maxWidth": 60
+    },
+    "groups": {
+      "type": "array",
+      "description": "단계 위에 놓는 묶음 줄. 같은 장소나 장비에 있는 단계를 묶는다 (1~4개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "묶음 이름. 예: 현장, 서버 (최대 12자)",
+            "x-maxWidth": 12
+          },
+          "from": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "묶음의 첫 단계 번호"
+          },
+          "to": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "묶음의 끝 단계 번호"
+          }
+        },
+        "required": [
+          "title",
+          "from",
+          "to"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 4
+    },
+    "stages": {
+      "type": "array",
+      "description": "왼쪽에서 오른쪽으로 놓이는 단계. 번호는 자동으로 붙는다 (3~5개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "단계 이름 (최대 7자)",
+            "x-maxWidth": 7
+          },
+          "role": {
+            "type": "string",
+            "description": "단계가 하는 일 (최대 9자)",
+            "x-maxWidth": 9
+          },
+          "key": {
+            "type": "boolean",
+            "description": "true면 진한 색으로 강조한다. 한 단계에만 쓴다"
+          },
+          "items": {
+            "type": "array",
+            "description": "이 단계에 속한 것(장비, 프로그램, 처리 순서) (1~5개)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "이름 (최대 9자)",
+                  "x-maxWidth": 9
+                },
+                "desc": {
+                  "type": "string",
+                  "description": "설명 (최대 10자)",
+                  "x-maxWidth": 10
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 5
+          },
+          "link": {
+            "type": "object",
+            "description": "다음 단계로 넘어가는 연결. 아래 띠에 적는다. 마지막 단계에는 쓰지 않는다",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "연결 이름. 예: 통신 방식 (최대 6자)",
+                "x-maxWidth": 6
+              },
+              "desc": {
+                "type": "string",
+                "description": "연결 설명 (최대 10자)",
+                "x-maxWidth": 10
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "title",
+          "role",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 5
+    },
+    "footer": {
+      "type": "object",
+      "description": "바닥글",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "바닥글 왼쪽 글 (최대 60자)",
+          "x-maxWidth": 60
+        },
+        "page": {
+          "type": "string",
+          "description": "쪽 번호. 예: 02 / 10 (최대 8자)",
+          "x-maxWidth": 8
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "layout",
+    "title",
+    "stages"
+  ],
+  "additionalProperties": false
+}

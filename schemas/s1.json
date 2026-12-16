@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "s1.json",
+  "title": "S1 표지",
+  "description": "도식형 레이아웃. 글자 표기는 두 가지만 쓴다: **강조**, 줄바꿈(\\n). HTML은 쓰지 않는다. 글자 수 한도는 한글 기준이며 영문·숫자는 약 0.6자, 공백은 약 0.3자로 센다(x-maxWidth, x-maxLines).",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "const": "s1"
+    },
+    "eyebrow": {
+      "type": "string",
+      "description": "제목 위 작은 글. 예: 행사 이름 · 날짜 (최대 36자)",
+      "x-maxWidth": 36
+    },
+    "title": {
+      "type": "string",
+      "description": "발표 제목. **강조** 표기 가능 (최대 2줄, 한 줄 16자. 줄바꿈은 \\n)",
+      "x-maxWidth": 16,
+      "x-maxLines": 2
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "제목 아래 설명 (최대 32자)",
+      "x-maxWidth": 32
+    },
+    "author": {
+      "type": "string",
+      "description": "발표자 또는 부서 (최대 36자)",
+      "x-maxWidth": 36
+    },
+    "steps": {
+      "type": "array",
+      "description": "아래쪽 흐름 띠의 단계. 자료의 핵심 흐름에 맞는 개수로 쓴다 (3~6개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "icon": {
+            "type": "string",
+            "enum": [
+              "robot",
+              "amr",
+              "plc",
+              "down",
+              "cpu",
+              "server",
+              "hub",
+              "db",
+              "archive",
+              "monitor",
+              "spark",
+              "swap",
+              "eye",
+              "route",
+              "check",
+              "arrow",
+              "photo"
+            ],
+            "description": "아이콘 이름"
+          },
+          "title": {
+            "type": "string",
+            "description": "단계 이름 (최대 7자)",
+            "x-maxWidth": 7
+          },
+          "desc": {
+            "type": "string",
+            "description": "단계 설명 (최대 11자)",
+            "x-maxWidth": 11
+          }
+        },
+        "required": [
+          "icon",
+          "title",
+          "desc"
+        ],
+        "additionalProperties": false,
+        "x-retired": [
+          "link"
+        ]
+      },
+      "minItems": 3,
+      "maxItems": 6
+    }
+  },
+  "required": [
+    "layout",
+    "title",
+    "steps"
+  ],
+  "additionalProperties": false
+}

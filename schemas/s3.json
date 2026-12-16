@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "s3.json",
+  "title": "S3 전체 토폴로지",
+  "description": "도식형 레이아웃. 글자 표기는 두 가지만 쓴다: **강조**, 줄바꿈(\\n). HTML은 쓰지 않는다. 글자 수 한도는 한글 기준이며 영문·숫자는 약 0.6자, 공백은 약 0.3자로 센다(x-maxWidth, x-maxLines).",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "const": "s3"
+    },
+    "eyebrow": {
+      "type": "string",
+      "description": "쪽 머리말. 예: 01 · 개요 (최대 24자)",
+      "x-maxWidth": 24
+    },
+    "title": {
+      "type": "string",
+      "description": "쪽 제목. **강조** 표기 가능 (최대 30자)",
+      "x-maxWidth": 30
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "제목 아래 한 줄 설명 (최대 60자)",
+      "x-maxWidth": 60
+    },
+    "left": {
+      "type": "object",
+      "description": "왼쪽 구역",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "왼쪽 구역 이름 (최대 18자)",
+          "x-maxWidth": 18
+        },
+        "items": {
+          "type": "array",
+          "description": "왼쪽 구역의 출발 상자 (3개)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "icon": {
+                "type": "string",
+                "enum": [
+                  "robot",
+                  "amr",
+                  "plc",
+                  "down",
+                  "cpu",
+                  "server",
+                  "hub",
+                  "db",
+                  "archive",
+                  "monitor",
+                  "spark",
+                  "swap",
+                  "eye",
+                  "route",
+                  "check",
+                  "arrow",
+                  "photo"
+                ],
+                "description": "아이콘 이름"
+              },
+              "title": {
+                "type": "string",
+                "description": "이름 (최대 5자)",
+                "x-maxWidth": 5
+              },
+              "desc": {
+                "type": "string",
+                "description": "설명 (최대 12자)",
+                "x-maxWidth": 12
+              },
+              "chip": {
+                "type": "string",
+                "description": "꼬리표 (최대 11자)",
+                "x-maxWidth": 11
+              },
+              "alt": {
+                "type": "boolean",
+                "description": "true면 두 번째 강조색으로 그린다"
+              }
+            },
+            "required": [
+              "icon",
+              "title",
+              "desc",
+              "chip"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "link": {
+          "type": "string",
+          "description": "출발 상자들이 가운데 상자로 모이는 선의 이름 (최대 7자)",
+          "x-maxWidth": 7
+        }
+      },
+      "required": [
+        "title",
+        "items",
+        "link"
+      ],
+      "additionalProperties": false
+    },
+    "center": {
+      "type": "object",
+      "description": "두 구역 사이에 놓이는 강조 상자",
+      "properties": {
+        "icon": {
+          "type": "string",
+          "enum": [
+            "robot",
+            "amr",
+            "plc",
+            "down",
+            "cpu",
+            "server",
+            "hub",
+            "db",
+            "archive",
+            "monitor",
+            "spark",
+            "swap",
+            "eye",
+            "route",
+            "check",
+            "arrow",
+            "photo"
+          ],
+          "description": "아이콘 이름"
+        },
+        "title": {
+          "type": "string",
+          "description": "가운데 상자 이름 (최대 2줄, 한 줄 5자. 줄바꿈은 \\n)",
+          "x-maxWidth": 5,
+          "x-maxLines": 2
+        },
+        "badges": {
+          "type": "array",
+          "description": "가운데 상자 안의 작은 띠 (2개)",
+          "items": {
+            "type": "string",
+            "description": "하는 일 (최대 8자)",
+            "x-maxWidth": 8
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "link": {
+          "type": "string",
+          "description": "오른쪽 구역으로 넘어가는 선의 이름 (최대 5자)",
+          "x-maxWidth": 5
+        },
+        "linkNote": {
+          "type": "string",
+          "description": "선 이름 아래 덧붙이는 글 (최대 2줄, 한 줄 6자. 줄바꿈은 \\n)",
+          "x-maxWidth": 6,
+          "x-maxLines": 2
+        }
+      },
+      "required": [
+        "icon",
+        "title",
+        "badges",
+        "link"
+      ],
+      "additionalProperties": false
+    },
+    "right": {
+      "type": "object",
+      "description": "오른쪽 구역",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "오른쪽 구역 이름 (최대 18자)",
+          "x-maxWidth": 18
+        },
+        "nodes": {
+          "type": "array",
+          "description": "오른쪽 구역의 가운데 상자 둘. 둘째를 강조한다 (2개)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "icon": {
+                "type": "string",
+                "enum": [
+                  "robot",
+                  "amr",
+                  "plc",
+                  "down",
+                  "cpu",
+                  "server",
+                  "hub",
+                  "db",
+                  "archive",
+                  "monitor",
+                  "spark",
+                  "swap",
+                  "eye",
+                  "route",
+                  "check",
+                  "arrow",
+                  "photo"
+                ],
+                "description": "아이콘 이름"
+              },
+              "title": {
+                "type": "string",
+                "description": "이름 (최대 2줄, 한 줄 5자. 줄바꿈은 \\n)",
+                "x-maxWidth": 5,
+                "x-maxLines": 2
+              },
+              "desc": {
+                "type": "string",
+                "description": "설명 (최대 8자)",
+                "x-maxWidth": 8
+              },
+              "link": {
+                "type": "string",
+                "description": "다음 상자로 가는 선의 이름. 첫 상자에만 쓴다 (최대 5자)",
+                "x-maxWidth": 5
+              }
+            },
+            "required": [
+              "icon",
+              "title",
+              "desc"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "link": {
+          "type": "string",
+          "description": "둘째 상자에서 도착 상자들로 갈라지는 선의 이름 (최대 5자)",
+          "x-maxWidth": 5
+        },
+        "items": {
+          "type": "array",
+          "description": "오른쪽 끝의 도착 상자 (4개)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "icon": {
+                "type": "string",
+                "enum": [
+                  "robot",
+                  "amr",
+                  "plc",
+                  "down",
+                  "cpu",
+                  "server",
+                  "hub",
+                  "db",
+                  "archive",
+                  "monitor",
+                  "spark",
+                  "swap",
+                  "eye",
+                  "route",
+                  "check",
+                  "arrow",
+                  "photo"
+                ],
+                "description": "아이콘 이름"
+              },
+              "title": {
+                "type": "string",
+                "description": "이름 (최대 6자)",
+                "x-maxWidth": 6
+              },
+              "desc": {
+                "type": "string",
+                "description": "설명 (최대 6자)",
+                "x-maxWidth": 6
+              },
+              "alt": {
+                "type": "boolean",
+                "description": "true면 두 번째 강조색으로 그린다"
+              }
+            },
+            "required": [
+              "icon",
+              "title",
+              "desc"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "title",
+        "nodes",
+        "link",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "feedback": {
+      "type": "object",
+      "description": "오른쪽 끝에서 왼쪽 끝으로 돌아오는 점선",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "이름 (최대 5자)",
+          "x-maxWidth": 5
+        },
+        "text": {
+          "type": "string",
+          "description": "거치는 곳을 → 로 이어 쓴다 (최대 36자)",
+          "x-maxWidth": 36
+        }
+      },
+      "required": [
+        "label",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "layout",
+    "title",
+    "left",
+    "center",
+    "right"
+  ],
+  "additionalProperties": false
+}

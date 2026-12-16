@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "deck.json",
+  "title": "덱 (발표자료 한 벌)",
+  "description": "컨셉 하나와 쪽 목록. 쪽마다 레이아웃(layout)을 고르고 그 레이아웃의 양식대로 내용을 채운다. 글자 표기는 두 가지만 쓴다: **강조**, 줄바꿈(\\n). HTML은 쓰지 않는다. 글자 수 한도는 한글 기준이며 영문·숫자는 약 0.6자, 공백은 약 0.3자로 센다(x-maxWidth, x-maxLines).",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "발표자료 이름. 슬라이드에는 그려지지 않는다"
+    },
+    "concept": {
+      "type": "string",
+      "enum": [
+        "c01",
+        "c02",
+        "c03",
+        "c04",
+        "c05",
+        "c06",
+        "c07",
+        "c08",
+        "c09",
+        "c10",
+        "c11",
+        "c12",
+        "c13"
+      ],
+      "description": "디자인 컨셉. c01=소프트 그라데이션, c02=미드나이트 네온, c03=에디토리얼 미니멀, c04=블루프린트, c05=웜 파스텔, c06=머티리얼 디자인, c07=플루언트 디자인, c08=애플 휴먼 인터페이스, c09=글래스모피즘, c10=미니멀리즘, c11=아이소메트릭, c12=네이비 · 틸, c13=모노 · 블루"
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "description": "쪽 목록. 순서대로 그린다",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "s1.json"
+          },
+          {
+            "$ref": "s2.json"
+          },
+          {
+            "$ref": "s3.json"
+          },
+          {
+            "$ref": "s4.json"
+          },
+          {
+            "$ref": "s5.json"
+          },
+          {
+            "$ref": "s6.json"
+          },
+          {
+            "$ref": "s7.json"
+          },
+          {
+            "$ref": "s8.json"
+          },
+          {
+            "$ref": "s9.json"
+          },
+          {
+            "$ref": "s10.json"
+          },
+          {
+            "$ref": "s11.json"
+          },
+          {
+            "$ref": "s12.json"
+          },
+          {
+            "$ref": "s13.json"
+          },
+          {
+            "$ref": "s14.json"
+          },
+          {
+            "$ref": "s15.json"
+          },
+          {
+            "$ref": "s16.json"
+          },
+          {
+            "$ref": "s17.json"
+          },
+          {
+            "$ref": "s18.json"
+          },
+          {
+            "$ref": "s19.json"
+          },
+          {
+            "$ref": "s20.json"
+          },
+          {
+            "$ref": "s21.json"
+          },
+          {
+            "$ref": "s22.json"
+          },
+          {
+            "$ref": "s23.json"
+          },
+          {
+            "$ref": "s24.json"
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "concept",
+    "slides"
+  ],
+  "additionalProperties": false
+}

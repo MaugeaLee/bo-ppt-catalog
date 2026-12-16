@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "s14.json",
+  "title": "S14 사진 위 번호",
+  "description": "사진형 레이아웃. 글자 표기는 두 가지만 쓴다: **강조**, 줄바꿈(\\n). HTML은 쓰지 않는다. 글자 수 한도는 한글 기준이며 영문·숫자는 약 0.6자, 공백은 약 0.3자로 센다(x-maxWidth, x-maxLines).",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "const": "s14"
+    },
+    "eyebrow": {
+      "type": "string",
+      "description": "쪽 머리말. 예: 01 · 개요 (최대 24자)",
+      "x-maxWidth": 24
+    },
+    "title": {
+      "type": "string",
+      "description": "쪽 제목. **강조** 표기 가능 (최대 30자)",
+      "x-maxWidth": 30
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "제목 아래 한 줄 설명 (최대 60자)",
+      "x-maxWidth": 60
+    },
+    "photo": {
+      "type": "object",
+      "description": "사진 자리",
+      "properties": {
+        "hint": {
+          "type": "string",
+          "description": "이 자리에 넣을 사진이 무엇인지. 예: 조립 라인 전경 (최대 14자)",
+          "x-maxWidth": 14
+        },
+        "from": {
+          "type": "string",
+          "description": "자료 속 그 사진의 위치. 예: 보고서 3쪽 그림 2. 자료에 사진이 없으면 쓰지 않는다 (최대 20자)",
+          "x-maxWidth": 20
+        }
+      },
+      "required": [
+        "hint"
+      ],
+      "additionalProperties": false
+    },
+    "marks": {
+      "type": "array",
+      "description": "사진 위 번호와 오른쪽 설명. 번호는 자동으로 붙는다 (3~5개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "짚는 부분의 이름 (최대 10자)",
+            "x-maxWidth": 10
+          },
+          "desc": {
+            "type": "string",
+            "description": "설명 (최대 16자)",
+            "x-maxWidth": 16
+          },
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "사진 속 가로 위치(%). 0이 왼쪽 끝. 사진을 직접 보고 알 수 있을 때만 쓴다"
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "사진 속 세로 위치(%). 0이 위쪽 끝. 사진을 직접 보고 알 수 있을 때만 쓴다"
+          }
+        },
+        "required": [
+          "title",
+          "desc"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 5
+    },
+    "footer": {
+      "type": "object",
+      "description": "바닥글",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "바닥글 왼쪽 글 (최대 60자)",
+          "x-maxWidth": 60
+        },
+        "page": {
+          "type": "string",
+          "description": "쪽 번호. 예: 02 / 10 (최대 8자)",
+          "x-maxWidth": 8
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "layout",
+    "title",
+    "photo",
+    "marks"
+  ],
+  "additionalProperties": false
+}

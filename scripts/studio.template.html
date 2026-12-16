@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>발표자료 만들기 · 디자인 컨셉 카탈로그</title>
+<style>
+:root{--ink:#0E2238;--sub:#44546A;--mute:#5F6E82;--line:#DDE4EE;--bg:#F4F7FB;--a:#0B7A7A;--ad:#075E5F;--abg:#E1F3F2;--warn:#B33A0A;--wbg:#FFF4E8;--wline:#F2C296;--ok:#0B6B45;--okbg:#E6F6EE;--okline:#9FD8BC}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink);background:var(--bg);letter-spacing:-0.012em;word-break:keep-all;font-size:18px;line-height:1.5;display:flex;flex-direction:column}
+a{color:inherit}
+button,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button,select{cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,.hs:focus-visible{outline:3px solid #7CC4C4;outline-offset:2px}
+.sp{flex:1}
+[hidden]{display:none!important}
+
+/* 머리와 진행 표시 */
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .in{max-width:1280px;margin:0 auto;padding:16px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.logo{margin:0;font-size:22px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);text-decoration:none}
+.logo:hover{opacity:.8}
+.logo span{color:var(--a)}
+header a{margin-left:auto;color:var(--sub);font-size:16px;font-weight:600;text-decoration:none}
+.steps{width:100%;max-width:1180px;margin:18px auto;padding:0 28px;display:flex;flex-wrap:wrap;gap:12px 0;flex:none}
+.stp{flex:1 1 280px;display:flex;align-items:center;gap:12px;padding-right:18px}
+.stp:last-child{flex:0 1 auto}
+.stp button{display:flex;align-items:center;gap:12px;background:none;border:0;text-align:left;border-radius:10px}
+.stp button:disabled{cursor:default}
+.stp .no{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;background:#fff;border:2px solid var(--line);color:var(--mute);flex:none}
+.stp b{display:block;font-size:18px;font-weight:800;color:var(--mute);line-height:1.25}
+.stp small{font-size:15px;font-weight:500;color:var(--mute)}
+.stp::after{content:"";flex:1;min-width:14px;height:2px;background:var(--line)}
+.stp:last-child::after{display:none}
+.stp.now .no{background:var(--a);border-color:var(--a);color:#fff;box-shadow:0 0 0 5px var(--abg)}
+.stp.now b{color:var(--ink)}.stp.now small{color:var(--sub)}
+.stp.done .no{background:var(--abg);border-color:var(--a);color:var(--ad)}
+.stp.done b{color:var(--sub)}
+.stp.done::after{background:var(--a)}
+
+/* 공통 단추 */
+.btn{display:inline-block;background:var(--a);color:#fff;font-weight:800;font-size:19px;padding:13px 28px;border-radius:12px;border:0;text-decoration:none;text-align:center}
+.btn:hover{background:var(--ad)}
+.btn.big{font-size:21px;padding:16px 36px}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:700}
+.btn.line:hover{border-color:var(--a);color:var(--ad)}
+.btn:disabled{background:#E3E8EF;color:#56657A;cursor:not-allowed}
+.link{background:none;border:0;color:var(--sub);font-size:17px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:10px 4px}
+.link:hover{color:var(--ad)}
+h1{font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1.25}
+.lead{font-size:18.5px;color:var(--sub);margin-top:8px}
+
+/* 단계 화면은 하나만 보인다 */
+.view{display:none;flex:1;min-height:0}
+body[data-step="1"] #v1{display:flex;flex-direction:column}
+body[data-step="2"] #v2{display:block;overflow:auto}
+body[data-step="3"] #v3{display:grid;grid-template-columns:minmax(360px,38%) minmax(0,1fr)}
+
+/* 1 디자인 고르기 */
+#v1 .scroll{flex:1;min-height:0;overflow:auto}
+#v1 .wrap{max-width:1280px;margin:8px auto 0;padding:0 28px 28px}
+#rows{display:flex;flex-direction:column;gap:18px;margin-top:24px}
+.crow{background:#fff;border-radius:18px;padding:20px 28px 18px;border:2px solid var(--line)}
+.crow.on{border-color:var(--a);box-shadow:0 0 0 4px var(--abg)}
+.chd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.chd .no{font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:3px 11px}
+.chd h2{font-size:24px;font-weight:800;letter-spacing:-0.02em}
+.chd .use{font-size:17px;color:var(--sub)}
+.pick{font-size:18px;font-weight:700;padding:11px 22px;border-radius:12px;border:1.5px solid var(--line);background:#fff}
+.pick:hover{border-color:var(--a);color:var(--ad)}
+.crow.on .pick{background:var(--abg);border-color:var(--abg);color:var(--ad);font-weight:800}
+.hsw{position:relative;margin-top:14px}
+.hs{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#8FA2B8 #E6ECF3}
+.hs::-webkit-scrollbar{height:10px}
+.hs::-webkit-scrollbar-track{background:#E6ECF3;border-radius:5px}
+.hs::-webkit-scrollbar-thumb{background:#8FA2B8;border-radius:5px}
+.hs figure{flex:none;width:340px}
+.hs img{display:block;width:340px;height:191px;border-radius:8px;border:1px solid var(--line);background:#EEF2F7}
+.hs figcaption{margin-top:5px;font-size:16px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hsw::before,.hsw::after{content:"";position:absolute;top:0;height:193px;width:110px;pointer-events:none;transition:opacity .15s}
+.hsw::before{left:0;background:linear-gradient(to left,rgba(255,255,255,0),#fff 85%)}
+.hsw::after{right:0;background:linear-gradient(to right,rgba(255,255,255,0),#fff 85%)}
+.hsw.atl::before,.hsw.atr::after{opacity:0}
+.ar{position:absolute;top:71px;width:50px;height:50px;border-radius:50%;background:#fff;border:1.5px solid var(--line);box-shadow:0 4px 14px rgba(14,34,56,.16);display:grid;place-items:center;z-index:1}
+.ar:hover{border-color:var(--a)}
+.ar svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ar.l{left:4px}.ar.r{right:4px}
+.ar.l svg{transform:scaleX(-1)}
+.hsw.atl .ar.l,.hsw.atr .ar.r{display:none}
+.pickbar{flex:none;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(14,34,56,.07)}
+.pickbar .in{max-width:1280px;margin:0 auto;padding:12px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.pickbar .cho{font-size:19px;color:var(--sub)}
+.pickbar .cho b{color:var(--ink);font-weight:800;margin-left:6px}
+
+/* 2 AI에게 내용 맡기기 */
+#v2 .wrap{max-width:1180px;margin:8px auto 0;padding:0 28px 48px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 38px 36px;box-shadow:0 8px 28px rgba(14,34,56,.05)}
+.todo3{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px}
+.td{flex:1 1 280px;border:1.5px solid var(--line);border-radius:16px;padding:22px 22px 24px;background:#fff;display:flex;flex-direction:column}
+.td .k{font-size:15px;font-weight:800;color:var(--ad);letter-spacing:.04em}
+.td h2{font-size:22px;font-weight:800;letter-spacing:-0.02em;margin-top:4px}
+.td p{font-size:17px;color:var(--sub);margin:8px 0 18px;flex:1}
+#td1{border-color:var(--a);box-shadow:0 0 0 4px var(--abg)}
+#td2,#td3{opacity:.5}
+.copied #td1{background:var(--okbg);border-color:var(--okline);box-shadow:none}
+.copied #td1 .k{color:var(--ok)}
+.copied #td2{opacity:1;border-color:var(--a);box-shadow:0 0 0 4px var(--abg)}
+.copied #td3{opacity:1}
+.apps{display:flex;gap:8px;flex-wrap:wrap}
+.apps a{font-size:17px;font-weight:700;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;text-decoration:none}
+.apps a:hover{border-color:var(--a)}
+#v2:not(.copied) .apps a{pointer-events:none}
+.demo{margin-top:22px;border:1.5px dashed #BCC8D8;border-radius:14px;padding:16px 20px;background:var(--bg)}
+.demo b{font-size:17px;font-weight:700}
+.chat{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:16.5px;color:var(--sub);line-height:1.7}
+.chat div+div{margin-top:8px}
+.chat em{font-style:normal;background:var(--abg);color:var(--ad);padding:2px 8px;border-radius:5px;font-weight:700;margin-right:4px}
+.lock{margin-top:22px;display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600;color:var(--mute)}
+.lock svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#v2:not(.copied) .demo,.copied .lock{display:none}
+.foot{margin-top:30px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+
+/* 3 붙여 넣고 확인하기 */
+.ed{display:flex;flex-direction:column;min-height:0;background:#fff;border-right:1px solid var(--line);border-top:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding:13px 20px;border-bottom:1px solid var(--line)}
+.bar h2{font-size:20px;font-weight:800}
+.st{font-size:16px;font-weight:700;border-radius:999px;padding:4px 14px}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.bad{background:var(--wbg);color:var(--warn)}
+.hint{display:none;padding:12px 20px 0;font-size:17px;color:var(--sub)}
+textarea{flex:1;min-height:0;border:0;resize:none;padding:14px 20px;font-family:Consolas,'D2Coding','Pretendard','Malgun Gothic',monospace;font-size:16px;line-height:1.55;letter-spacing:0;tab-size:2;white-space:pre;overflow:auto;background:#FBFCFE}
+textarea:focus-visible{outline-offset:-3px}
+textarea::placeholder{font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;font-size:19px;color:var(--mute)}
+.blank .hint{display:block}
+.blank textarea{margin:12px 20px 0;border:2px dashed #8FA0B5;border-radius:14px;padding:18px 20px}
+.blank textarea:focus{border-style:solid;border-color:var(--a);outline:0;background:#fff}
+.errs{max-height:38%;overflow:auto;border-top:1.5px solid var(--wline);background:var(--wbg);padding:0 20px 14px}
+.errs .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;position:sticky;top:0;background:var(--wbg);padding:14px 0 8px}
+.errs h3{font-size:20px;font-weight:800;color:var(--warn)}
+.errs ul{padding-left:22px;font-size:17px}
+.errs li{margin-bottom:4px}
+.errs p{margin-top:8px;font-size:16.5px;color:var(--sub)}
+.edfoot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 20px 10px;border-top:1px solid var(--line)}
+.blank .edfoot{border-top:0}
+select{height:46px;border-radius:10px;border:1.5px solid var(--line);background:#fff;padding:0 12px;font-size:17px;font-weight:700}
+.edfoot select{height:42px;font-size:16px;font-weight:600;color:var(--sub);width:142px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{width:48px;height:44px;border:0;background:#fff;display:grid;place-items:center;color:var(--mute)}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button:hover{color:var(--ad)}
+.seg button[aria-pressed="true"]{background:var(--abg);color:var(--ad)}
+.seg svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2}
+.seg button[aria-pressed="true"] svg{fill:currentColor;fill-opacity:.18}
+.sm{font-size:18px;font-weight:700;padding:10px 18px;border-radius:10px;border:1.5px solid var(--line);background:#fff}
+.sm:hover{border-color:var(--a);color:var(--ad)}
+.sm.pri{border:0;background:var(--a);color:#fff;font-weight:800;padding:11px 22px}
+.sm.pri:hover{background:var(--ad);color:#fff}
+.sm:disabled{border:0;background:#E3E8EF;color:#56657A;cursor:not-allowed}
+.pv{min-height:0;overflow:auto;border-top:1px solid var(--line)}
+.tool{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);padding:11px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.tool .cnt{font-size:20px;font-weight:800;margin-right:6px}
+.tool select{max-width:230px}
+.pvin{padding:20px 24px 40px;display:flex;flex-direction:column;gap:20px}
+/* 내려받기 전 안내 창 */
+.dlg{margin:auto;border:0;padding:0;border-radius:20px;width:min(520px,calc(100vw - 32px));box-shadow:0 24px 64px rgba(14,34,56,.28);color:var(--ink)}
+.dlg::backdrop{background:rgba(14,34,56,.45)}
+.dlg[open]{animation:dlgIn .16s ease-out}
+@keyframes dlgIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.dlg .in{padding:30px 30px 24px}
+.dlg .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--abg);color:var(--ad)}
+.dlg .ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dlg h2{font-size:24px;font-weight:800;letter-spacing:-0.02em;margin-top:18px}
+.dlg p{font-size:18px;color:var(--sub);margin-top:8px;line-height:1.6}
+.dlg .tip{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:12px;font-size:17px;line-height:1.5;background:var(--bg);color:var(--sub)}
+.dlg .tip svg{flex:none;width:20px;height:20px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dlg.warn .tip{background:var(--wbg);color:var(--warn)}
+.dlg .row{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
+.dlg .row .btn{font-size:18px;padding:12px 24px}
+.note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 18px;font-size:17.5px;line-height:1.5}
+.note b{font-weight:800;margin-right:8px}
+.note span{color:var(--sub)}
+.empty{display:none;aspect-ratio:16/9;border:2px dashed #B4C0D0;border-radius:14px;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:0 12%}
+.empty b{font-size:26px;font-weight:800}
+.empty span{font-size:19px;color:var(--sub)}
+.blank .empty{display:flex}
+.grid{display:grid;grid-template-columns:1fr;gap:22px}
+.grid.two{grid-template-columns:1fr 1fr}
+.fr{position:relative;width:100%;aspect-ratio:16/9;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(14,34,56,.10)}
+.fr iframe{position:absolute;left:0;top:0;width:1600px;height:900px;border:0;transform-origin:0 0}
+.fr .hold{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:6% 10%;background:var(--wbg);border:2px dashed var(--wline);border-radius:12px;color:var(--ink);font-size:19px;line-height:1.45;overflow:auto}
+.fr .hold b{font-size:24px;font-weight:800;color:var(--warn)}
+.fr .hold i{font-style:normal;font-size:17px;color:var(--sub)}
+.edhint{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--sub)}
+.edhint svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.edhint b{color:var(--ink);font-weight:700}
+.cap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px;font-weight:600;color:var(--sub);font-size:16.5px}
+.cap .id{font-size:16px;font-weight:800;color:#fff;background:var(--ink);border-radius:8px;padding:2px 11px}
+.cap .mk i{font-style:normal;font-size:16px;font-weight:700;color:var(--warn);background:var(--wbg);border:1px solid var(--wline);border-radius:8px;padding:1px 10px;margin-left:6px}
+@media (max-width:900px){body{height:auto}.view{min-height:auto}body[data-step="3"] #v3{display:block}.ed{height:70vh;border-right:0}.pv{overflow:visible}.grid.two{grid-template-columns:1fr}#v1 .scroll,body[data-step="2"] #v2{overflow:visible}.pickbar{position:sticky;bottom:0}}
+</style>
+</head>
+<body data-step="1">
+<header><div class="in"><a class="logo" href="./">발표자료 <span>만들기</span></a><a href="catalog.html" id="toCatalog" hidden>디자인 카탈로그 보기 →</a></div></header>
+<nav class="steps" aria-label="진행 단계">
+  <div class="stp" data-s="1"><button><span class="no">1</span><span><b>디자인 고르기</b><small>13가지 중 하나</small></span></button></div>
+  <div class="stp" data-s="2"><button><span class="no">2</span><span><b>AI에게 내용 맡기기</b><small>지침 복사 → 채팅 앱</small></span></button></div>
+  <div class="stp" data-s="3"><button><span class="no">3</span><span><b>붙여 넣고 확인하기</b><small>미리보기 · PPTX · PNG</small></span></button></div>
+</nav>
+
+<!-- 1 디자인 고르기 -->
+<section class="view" id="v1">
+  <div class="scroll"><div class="wrap">
+    <h1>어떤 디자인으로 만들까요?</h1>
+    <div class="lead">디자인마다 같은 내용을 그려 두었습니다. 줄마다 옆으로 넘겨 보며 비교하고 하나를 고르세요. 나중에 언제든 바꿀 수 있습니다.</div>
+    <div id="rows"></div>
+  </div></div>
+  <div class="pickbar"><div class="in">
+    <div class="cho">고른 디자인<b id="chosen"></b></div><span class="sp"></span>
+    <button class="link" id="peek">예시 자료로 먼저 구경하기</button>
+    <button class="btn big" id="start">이 디자인으로 시작 →</button>
+  </div></div>
+</section>
+
+<!-- 2 AI에게 내용 맡기기 -->
+<section class="view" id="v2"><div class="wrap"><div class="panel">
+  <h1>쓰시는 AI 채팅 앱에 내용을 맡깁니다</h1>
+  <div class="lead">이 사이트는 AI를 직접 부르지 않습니다. 지침을 복사해서 평소 쓰는 채팅 앱에 자료와 함께 붙여 넣으면 됩니다.</div>
+  <div class="todo3">
+    <div class="td" id="td1"><div class="k">할 일 1</div><h2>지침 복사하기</h2><p>AI가 슬라이드 내용을 정해진 형식으로 쓰도록 알려 주는 글입니다.</p><button class="btn" id="prompt">지침 복사</button></div>
+    <div class="td" id="td2"><div class="k">할 일 2</div><h2>채팅 앱 열기</h2><p>새 대화를 열고 복사한 지침을 붙여 넣습니다.</p><div class="apps"><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div></div>
+    <div class="td" id="td3"><div class="k">할 일 3</div><h2>자료 붙이고 보내기</h2><p>지침 아래에 발표할 자료(보고서, 회의록, 메모)를 붙이거나 파일로 올리고 보냅니다.</p></div>
+  </div>
+  <div class="demo"><b>채팅 앱에는 이렇게 보내면 됩니다.</b>
+    <div class="chat"><div><em>붙여 넣은 지침</em>너는 발표자료의 내용을 쓰는 일을 맡는다 …</div><div><em>내 자료</em>발표할 보고서나 회의록의 내용 … (또는 파일 첨부)</div></div>
+  </div>
+  <div class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>지침을 복사하면 다음 단계가 열립니다.</div>
+  <div class="foot"><button class="link" id="back1">← 디자인 다시 고르기</button><span class="sp"></span><button class="link" id="have">이미 받은 답이 있어요</button><button class="btn big" id="got" disabled>답을 받았어요 →</button></div>
+</div></div></section>
+
+<!-- 3 붙여 넣고 확인하기 -->
+<main class="view" id="v3">
+  <section class="ed">
+    <div class="bar"><h2>AI가 준 답</h2><span class="sp"></span><span class="st" id="status" hidden></span></div>
+    <label class="hint" for="src">답을 통째로 붙여 넣으세요. 표와 설명이 섞여 있어도 필요한 부분만 골라 읽습니다.</label>
+    <textarea id="src" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="여기를 누르고 Ctrl + V"></textarea>
+    <div class="errs" id="errs" hidden>
+      <div class="top"><h3 id="errn"></h3><span class="sp"></span><button class="sm pri" id="copy">고칠 곳 복사</button></div>
+      <ul id="errl"></ul>
+      <p>복사해서 같은 대화에 그대로 보내면 AI가 고쳐 줍니다. 받은 답을 다시 여기에 붙여 넣으세요.</p>
+    </div>
+    <div class="edfoot"><button class="link" id="back2">← 지침 다시 복사하기</button><span class="sp"></span>
+      <select id="example" aria-label="예시 불러오기"><option value="">예시 불러오기…</option><option value="mini">작은 예시 (4쪽)</option><option value="sample">카탈로그 견본 (24쪽)</option></select>
+      <select id="add" aria-label="쪽 추가"><option value="">쪽 추가…</option></select>
+    </div>
+  </section>
+  <section class="pv" aria-label="미리보기">
+    <div class="tool">
+      <div class="cnt" id="count">미리보기</div>
+      <select id="concept" aria-label="디자인"></select>
+      <span class="sp"></span>
+      <div class="seg" id="cols" role="group" aria-label="한 줄에 몇 장"><button data-n="1" aria-pressed="true" aria-label="한 줄에 1장" title="한 줄에 1장"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2"/></svg></button><button data-n="2" aria-pressed="false" aria-label="한 줄에 2장" title="한 줄에 2장"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8" width="8.5" height="8" rx="1.5"/><rect x="13" y="8" width="8.5" height="8" rx="1.5"/></svg></button></div>
+      <button class="sm" id="export">PNG 내려받기</button>
+      <button class="sm pri" id="pptx">PPTX 내려받기</button>
+    </div>
+    <div class="pvin">
+      <div class="note" id="note" hidden></div>
+      <div class="note" id="after" hidden></div>
+      <div class="empty"><b>왼쪽에 붙여 넣으면 여기에 슬라이드가 바로 나옵니다</b><span>마우스 휠로 내려 가며 한 쪽씩 확인하고, 마음에 들면 위의 버튼으로 내려받습니다.</span></div>
+      <div class="edhint" id="edhint" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>슬라이드의 글자에 마우스를 올리면 테두리가 생깁니다. 눌러서 바로 고치세요. <b>Enter</b> 저장 · <b>Shift+Enter</b> 줄바꿈 · <b>Esc</b> 취소</span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+</main>
+
+<!-- 내려받기 전 안내 창. 무엇을 받는지 알리고 확인을 받는다. -->
+<dialog class="dlg" id="dlg" aria-labelledby="dlgT" aria-describedby="dlgM">
+  <form method="dialog" class="in">
+    <div class="ic" id="dlgIc"></div>
+    <h2 id="dlgT"></h2>
+    <p id="dlgM"></p>
+    <div class="tip" id="dlgTip"></div>
+    <div class="row"><button class="btn line" value="no">취소</button><button class="btn" value="yes" id="dlgOk"></button></div>
+  </form>
+</dialog>
+<script src="pptxgen.bundle.js"></script>
+<script>
+// 생성기의 모듈(scripts/lib)을 그대로 넣은 것이다. 이 파일은 scripts/build_catalog.js가 만든다. 직접 고치지 않는다.
+const require = (() => {
+  const D = {}, M = {};
+/*__LIBS__*/
+  return (n) => { n = n.replace(/^\.\//, ""); if (!M[n]) { M[n] = { exports: {} }; D[n](M[n], M[n].exports, require); } return M[n].exports; };
+})();
+const EXAMPLES = /*__EXAMPLES__*/;
+</script>
+<script>
+const { THEMES } = require("themes"), { LAYOUTS } = require("layouts"), { checkDeck } = require("schema");
+const $ = (id) => document.getElementById(id);
+const src = $("src"), grid = $("grid"), KEY = "bo-ppt-catalog.deck";
+const cid = (t) => t.id.slice(0, 3);
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+THEMES.forEach((t) => $("concept").add(new Option(`${cid(t).toUpperCase()} ${t.name}`, cid(t))));
+LAYOUTS.forEach((l) => $("add").add(new Option(`${l.key.toUpperCase()} ${l.name}`, l.key)));
+const sampleSlides = JSON.parse(EXAMPLES.sample).slides;
+
+let lastErrors = [], shown = [];
+
+// 채팅 앱의 답을 통째로 붙여도 되도록, JSON 앞뒤의 말과 코드 블록 표시는 걸러 낸다.
+function pickJson(t) {
+  const fence = [...t.matchAll(/```[a-zA-Z]*\s*\n([\s\S]*?)```/g)].map((m) => m[1]).filter((b) => b.trim().startsWith("{"));
+  if (fence.length) t = fence[fence.length - 1];
+  const a = t.indexOf("{"), b = t.lastIndexOf("}");
+  return a >= 0 && b > a ? t.slice(a, b + 1) : t;
+}
+function parse() {
+  try { return { deck: JSON.parse(src.value) }; } catch (e) {}
+  try { return { deck: JSON.parse(pickJson(src.value)) }; }
+  catch (e) { return { error: "JSON으로 읽을 수 없습니다. 쉼표나 따옴표가 빠졌는지 확인하세요. (" + e.message + ")" }; }
+}
+
+// 쪽 하나에 남는 일을 센다. 사진 자리는 photo라는 키의 객체, 빈칸은 todo가 true인 객체다.
+function leftover(content) {
+  const n = { photo: 0, todo: 0 };
+  (function walk(v, key) {
+    if (!v || typeof v !== "object") return;
+    if (key === "photo" && !Array.isArray(v)) n.photo++;
+    if (v.todo === true) n.todo++;
+    for (const k of Object.keys(v)) walk(v[k], Array.isArray(v) ? key : k);
+  })(content, "");
+  return n;
+}
+function update() {
+  try { localStorage.setItem(KEY, src.value); } catch (e) {}
+  const blank = !src.value.trim();
+  document.body.classList.toggle("blank", blank);
+  if (blank) {
+    lastErrors = []; shown = []; grid.innerHTML = "";
+    $("status").hidden = $("errs").hidden = $("after").hidden = $("edhint").hidden = true;
+    $("export").disabled = $("pptx").disabled = true;
+    $("count").textContent = "미리보기";
+    return;
+  }
+  const p = parse();
+  let errors, slides = [], theme;
+  if (p.error) errors = [p.error];
+  else ({ errors, slides, theme } = checkDeck(p.deck, LAYOUTS, THEMES));
+  lastErrors = errors;
+
+  const st = $("status");
+  st.hidden = false;
+  st.className = "st " + (errors.length ? "bad" : "ok");
+  st.textContent = errors.length ? `고칠 곳 ${errors.length}군데` : `${slides.length}쪽 · 고칠 곳 없음`;
+  $("errs").hidden = !errors.length;
+  $("errn").textContent = `고칠 곳이 ${errors.length}군데 있습니다`;
+  $("errl").innerHTML = errors.map((m) => `<li>${esc(m)}</li>`).join("");
+  $("export").disabled = $("pptx").disabled = !!errors.length;
+  if (theme) { $("concept").value = cid(theme); markConcept(); }
+  if (p.error) return; // 읽을 수 없는 동안에는 마지막 미리보기를 그대로 둔다
+
+  const bad = slides.filter((x) => x.errors.length).length;
+  $("count").textContent = bad ? `${slides.length}쪽 중 ${slides.length - bad}쪽` : `슬라이드 ${slides.length}쪽`;
+  // 내려받은 뒤 이용자가 PowerPoint에서 할 일: 사진 자리와 "입력 필요" 칸
+  const jobs = slides.map((x) => leftover(x.content));
+  const sum = (k) => jobs.reduce((n, j) => n + j[k], 0), where = (k) => jobs.map((j, i) => (j[k] ? i + 1 : 0)).filter(Boolean).join(" · ");
+  const parts = [sum("photo") && `사진 넣기 ${sum("photo")}곳(${where("photo")}쪽)`, sum("todo") && `빈칸 채우기 ${sum("todo")}곳(${where("todo")}쪽)`].filter(Boolean);
+  $("after").hidden = !parts.length;
+  $("edhint").hidden = !slides.some((x) => !x.errors.length);
+  $("after").innerHTML = `<b>내려받은 뒤 할 일</b><span>${parts.join(" · ")}</span>`;
+  while (grid.children.length > slides.length) { grid.lastChild.remove(); shown.pop(); }
+  slides.forEach((x, i) => {
+    let cell = grid.children[i];
+    if (!cell) {
+      cell = document.createElement("div");
+      cell.innerHTML = `<div class="fr"></div><div class="cap"><span class="id"></span><span class="nm"></span><span class="mk"></span></div>`;
+      grid.append(cell);
+    }
+    cell.querySelector(".id").textContent = `${i + 1} / ${slides.length}`;
+    cell.querySelector(".mk").innerHTML = (jobs[i].photo ? `<i>사진 넣기 ${jobs[i].photo}곳</i>` : "") + (jobs[i].todo ? `<i>빈칸 채우기 ${jobs[i].todo}곳</i>` : "");
+    cell.querySelector(".nm").textContent = x.layout ? `${x.layout.key.toUpperCase()} ${x.layout.name}` : "";
+    let html = null, why = x.errors;
+    if (!why.length && theme) {
+      try { html = x.layout.render(x.content).html(theme); }
+      catch (e) { why = ["그리는 중 오류가 났습니다: " + e.message]; }
+    } else if (!why.length) why = ["컨셉을 먼저 고쳐야 그릴 수 있습니다"];
+    const sig = html || "!" + why.join("\n");
+    if (shown[i] === sig) return;
+    shown[i] = sig;
+    const fr = cell.querySelector(".fr");
+    if (html) {
+      let f = fr.querySelector("iframe");
+      if (!f) { fr.innerHTML = `<iframe scrolling="no" tabindex="-1" title="${i + 1}쪽 미리보기"></iframe>`; f = fr.firstChild; fit(fr); }
+      const content = x.content;
+      f.onload = () => armSlide(f, i, content);
+      f.srcdoc = html;
+    } else fr.innerHTML = `<div class="hold"><b>${i + 1}쪽은 아직 그릴 수 없습니다</b>${why.map((m) => `<div>${esc(m)}</div>`).join("")}<i>왼쪽의 "고칠 곳 복사"로 AI에게 고쳐 달라고 한 뒤, 받은 답을 다시 붙여 넣으세요.</i></div>`;
+  });
+}
+
+// 미리보기는 1600×900 슬라이드를 칸 너비에 맞춰 줄여 보여 준다.
+const fit = (fr) => { const f = fr.querySelector("iframe"); if (f) f.style.transform = `scale(${fr.clientWidth / 1600})`; };
+new ResizeObserver(() => grid.querySelectorAll(".fr").forEach(fit)).observe(grid);
+
+// ---- 미리보기에서 글자 바로 고치기 ----
+// 그려진 글자를 그 쪽 JSON의 값과 맞춰 본다. 값의 글자(강조 표시 **와 공백·줄바꿈을 뺀 것)와 똑같은 글자를 가진 가장 안쪽 요소를 그 값의 자리로 본다.
+// 값의 일부만 쓰거나 다른 글자와 합쳐 그린 곳(쪽 번호, 숫자+단위 등)은 맞는 요소가 없어 고칠 수 없다.
+// 고치는 동안에는 테두리만 덧그리고(outline이라 배치는 그대로) 강조는 **표시**로 보여 준다. 저장하면 JSON의 그 값만 바꾸고 그 쪽만 다시 그린다.
+// 글자 수 한도를 넘기면 저장하지 않는다. 디자인이 깨진 쪽이 생기지 않게 하려는 것이다.
+const NO_TEXT = new Set(["layout", "icon", "state", "kind", "pic"]);
+const flat = (t) => String(t).replace(/\*\*/g, "").replace(/\s+/g, "");
+function leaves(v, path, out) {
+  if (typeof v === "string") { if (flat(v)) out.push({ path, value: v }); }
+  else if (Array.isArray(v)) v.forEach((x, k) => leaves(x, [...path, k], out));
+  else if (v && typeof v === "object") for (const k of Object.keys(v)) if (!NO_TEXT.has(k)) leaves(v[k], [...path, k], out);
+  return out;
+}
+const pushTo = (m, k, v) => (m.get(k) || m.set(k, []).get(k)).push(v);
+function markEditable(doc, content) {
+  const want = new Map(), found = new Map();
+  for (const l of leaves(content, [], [])) pushTo(want, flat(l.value), l);
+  const hits = [...doc.body.querySelectorAll("*")].filter((el) => !el.closest("svg") && !/^(BR|STYLE|SCRIPT)$/.test(el.tagName) && want.has(flat(el.textContent)));
+  const hitSet = new Set(hits);
+  for (const el of hits) {
+    const k = flat(el.textContent);
+    if ([...el.querySelectorAll("*")].some((d) => hitSet.has(d) && flat(d.textContent) === k)) continue; // 안쪽에 같은 글자를 가진 요소가 있으면 그쪽을 쓴다
+    let e = el;
+    // 값 전체가 강조여서 강조 조각만 맞은 경우는 감싼 요소로 올라간다(감싼 요소에 다른 요소가 없을 때만)
+    while (e.tagName === "SPAN" && e.parentElement && e.parentElement !== doc.body && flat(e.parentElement.textContent) === k && [...e.parentElement.children].every((c) => c === e || c.tagName === "BR")) e = e.parentElement;
+    pushTo(found, k, e);
+  }
+  // 같은 글자가 여러 번 나오면 JSON 순서와 그려진 순서대로 짝짓는다.
+  for (const [k, els] of found) els.slice(0, want.get(k).length).forEach((el, n) => { el.dataset.ed = JSON.stringify(want.get(k)[n].path); });
+}
+// 테두리는 글자가 든 상자가 아니라 글자가 실제로 차지한 범위에 맞춰 그린다(상자는 글자보다 넓은 경우가 많다).
+// 슬라이드 위에 따로 얹는 틀(.ed-ring)이라 배치는 그대로다.
+const EDIT_CSS = `.ed-ring{position:absolute;z-index:998;pointer-events:none;box-sizing:border-box;border:4px dashed #12A5A5;border-radius:10px}
+.ed-ring.on{border-style:solid}
+.ed-ring[hidden]{display:none}
+.ed-box{white-space:pre-wrap;outline:none;caret-color:currentColor}
+.ed-badge{position:absolute;z-index:999;max-width:900px;font:600 26px/1.4 Pretendard,'Malgun Gothic',sans-serif;letter-spacing:-0.01em;color:#fff;background:#0E2238;border-radius:12px;padding:10px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);pointer-events:none}
+.ed-badge.bad{background:#B33A0A}`;
+let editing = null;
+const PAD = 8; // 글자와 테두리 사이, 마우스 판정 여유(슬라이드 px)
+// 요소 안 글자(와 아이콘)가 실제로 그려진 범위
+function textRect(el) {
+  const rg = el.ownerDocument.createRange();
+  rg.selectNodeContents(el);
+  const rs = [...rg.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+  if (!rs.length) return el.getBoundingClientRect();
+  return { left: Math.min(...rs.map((r) => r.left)), top: Math.min(...rs.map((r) => r.top)), right: Math.max(...rs.map((r) => r.right)), bottom: Math.max(...rs.map((r) => r.bottom)) };
+}
+// 마우스 아래 글자: 글자 범위(여유 PAD 포함)에 든 것 중 가장 작은 것
+function hitAt(doc, x, y) {
+  let best = null, area = Infinity;
+  for (const el of doc.querySelectorAll("[data-ed]")) {
+    const r = textRect(el);
+    if (x < r.left - PAD || x > r.right + PAD || y < r.top - PAD || y > r.bottom + PAD) continue;
+    const a = (r.right - r.left) * (r.bottom - r.top);
+    if (a < area) { best = el; area = a; }
+  }
+  return best;
+}
+// kind: "hov"(점선, 마우스 올림) | "on"(실선, 고치는 중). r이 없으면 숨긴다.
+function drawRing(doc, kind, r) {
+  let ring = doc.querySelector(".ed-ring." + kind);
+  if (!ring && !r) return;
+  if (!ring) { ring = doc.createElement("div"); ring.className = "ed-ring " + kind; doc.body.append(ring); }
+  ring.hidden = !r;
+  if (r) Object.assign(ring.style, { left: r.left - PAD + "px", top: r.top - PAD + "px", width: r.right - r.left + PAD * 2 + "px", height: r.bottom - r.top + PAD * 2 + "px" });
+}
+// 틀 f 안의 (x, y)(슬라이드 px)에 마우스가 있을 때의 표시
+function hoverAt(f, x, y) {
+  const doc = f.contentDocument, el = hitAt(doc, x, y);
+  drawRing(doc, "hov", el && !el.classList.contains("ed-on") ? textRect(el) : null);
+  doc.documentElement.style.cursor = el ? "text" : "";
+}
+// 휠로 내리면 마우스는 그대로인데 슬라이드가 움직인다. 이때는 마우스 이벤트가 오지 않으므로
+// 스크롤할 때마다 마지막 마우스 위치(부모 화면 좌표)로 표시를 다시 정한다. 안 그러면 테두리가 옛 글자에 붙은 채 따라 올라간다.
+let lastPt = null, hoverRaf = 0;
+document.addEventListener("mousemove", (e) => { lastPt = { x: e.clientX, y: e.clientY }; });
+document.querySelector(".pv").addEventListener("scroll", () => {
+  cancelAnimationFrame(hoverRaf);
+  hoverRaf = requestAnimationFrame(() => {
+    grid.querySelectorAll("iframe").forEach((f) => { const d = f.contentDocument; if (d && d.body) { drawRing(d, "hov", null); d.documentElement.style.cursor = ""; } });
+    const f = lastPt && document.elementFromPoint(lastPt.x, lastPt.y);
+    if (!f || f.tagName !== "IFRAME" || !grid.contains(f) || !f.contentDocument) return;
+    const r = f.getBoundingClientRect(), s = r.width / 1600;
+    hoverAt(f, (lastPt.x - r.left) / s, (lastPt.y - r.top) / s);
+  });
+}, { passive: true });
+function armSlide(f, i, content) {
+  const doc = f.contentDocument;
+  if (!doc || !doc.body) return;
+  const st = doc.createElement("style"); st.textContent = EDIT_CSS; doc.head.append(st);
+  markEditable(doc, content);
+  doc.addEventListener("click", (e) => {
+    if (e.target.closest && e.target.closest(".ed-on")) return; // 고치는 중인 칸 안에서는 커서만 옮긴다
+    const el = hitAt(doc, e.clientX, e.clientY);
+    if (!el) return;
+    if (editing) editing.finish(false);
+    drawRing(doc, "hov", null);
+    startEdit(doc, el, i, JSON.parse(el.dataset.ed));
+  });
+  // 마우스가 글자 위에 있을 때만 점선 테두리와 글자 커서를 보인다.
+  doc.addEventListener("mousemove", (e) => {
+    const r = f.getBoundingClientRect(), s = r.width / 1600;
+    lastPt = { x: r.left + e.clientX * s, y: r.top + e.clientY * s };
+    hoverAt(f, e.clientX, e.clientY);
+  });
+  doc.addEventListener("mouseleave", () => { drawRing(doc, "hov", null); doc.documentElement.style.cursor = ""; });
+  // 미리보기 위에서 휠을 굴려도 오른쪽 칸이 내려가게 한다(틀 안 문서는 스크롤할 곳이 없다).
+  doc.addEventListener("wheel", (e) => { document.querySelector(".pv").scrollBy({ top: e.deltaY, left: 0 }); e.preventDefault(); }, { passive: false });
+}
+const getAt = (o, path) => path.reduce((v, k) => (v == null ? v : v[k]), o);
+const setAt = (o, path, val) => { getAt(o, path.slice(0, -1))[path[path.length - 1]] = val; };
+function startEdit(doc, el, i, path) {
+  const p = parse();
+  if (p.error || !p.deck.slides || !p.deck.slides[i]) return;
+  const value = getAt(p.deck.slides[i], path);
+  if (typeof value !== "string") return;
+  const saved = [...el.childNodes].map((n) => n.cloneNode(true));
+  // 아이콘(svg, img)은 두고 글자만 고칠 칸으로 바꾼다.
+  const keep = [...el.childNodes].filter((n) => n.nodeType === 1 && /^(svg|img)$/i.test(n.nodeName));
+  const box = doc.createElement("span");
+  box.className = "ed-box";
+  box.contentEditable = "plaintext-only";
+  if (box.contentEditable !== "plaintext-only") box.contentEditable = "true";
+  box.textContent = value;
+  el.replaceChildren(...keep, box);
+  el.classList.add("ed-on");
+  const badge = doc.createElement("div");
+  badge.className = "ed-badge";
+  doc.body.append(badge);
+  const place = () => { const r = textRect(el); drawRing(doc, "on", r); const below = r.bottom + 70 < 900; badge.style.left = Math.max(8, Math.min(r.left, 1600 - badge.offsetWidth - 8)) + "px"; badge.style.top = (below ? r.bottom + PAD + 14 : r.top - PAD - badge.offsetHeight - 14) + "px"; };
+  const HELP = "Enter 저장 · Shift+Enter 줄바꿈 · Esc 취소";
+  const read = () => box.innerText.replace(/\n+$/, "");
+  // 바꾼 내용으로 그 쪽을 검사한다. 문제가 있으면 그 내용을 돌려준다.
+  const problems = () => {
+    const deck = JSON.parse(JSON.stringify(p.deck));
+    setAt(deck.slides[i], path, read());
+    const r = checkDeck(deck, LAYOUTS, THEMES).slides[i];
+    // "3쪽(s4) subtitle: 32자까지인데…"에서 쪽·자리 이름을 떼고 내용만 보여 준다.
+    return r ? r.errors.map((m) => m.replace(/^\d+쪽(\([^)]*\))?\s*/, "").replace(/^\S+:\s/, "")) : [];
+  };
+  let timer;
+  const show = () => { const bad = problems(); badge.className = "ed-badge" + (bad.length ? " bad" : ""); badge.textContent = bad.length ? bad[0] + " — 저장할 수 없습니다 (Esc 취소)" : HELP; place(); return bad; };
+  const finish = (save) => {
+    if (editing !== session) return;
+    editing = null;
+    clearTimeout(timer);
+    const text = read(), bad = save && text !== value ? problems() : [];
+    badge.remove();
+    drawRing(doc, "on", null);
+    if (save && text !== value && !bad.length) {
+      setAt(p.deck.slides[i], path, text);
+      setText(JSON.stringify(p.deck, null, 2)); // 이 쪽만 다시 그려진다
+      return;
+    }
+    el.classList.remove("ed-on");
+    el.replaceChildren(...saved);
+    if (save && bad.length) note(`${i + 1}쪽: 글자가 칸을 넘쳐서 고친 내용을 되돌렸습니다. (${esc(bad[0])})`);
+  };
+  const session = { finish };
+  editing = session;
+  box.addEventListener("input", () => { drawRing(doc, "on", textRect(el)); clearTimeout(timer); timer = setTimeout(show, 120); });
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { e.preventDefault(); finish(false); }
+    else if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      if (show().length) { badge.animate([{ transform: "translateX(0)" }, { transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(0)" }], 220); return; }
+      finish(true);
+    }
+  });
+  box.addEventListener("blur", () => setTimeout(() => finish(true), 0));
+  box.focus();
+  const sel = doc.getSelection(), rg = doc.createRange();
+  rg.selectNodeContents(box); sel.removeAllRanges(); sel.addRange(rg);
+  show();
+}
+
+let timer;
+src.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(update, 300); });
+src.addEventListener("keydown", (e) => {
+  if (e.key !== "Tab" || e.shiftKey || e.ctrlKey || e.altKey) return;
+  e.preventDefault();
+  src.setRangeText("  ", src.selectionStart, src.selectionEnd, "end");
+  src.dispatchEvent(new Event("input"));
+});
+const setText = (t) => { src.value = t; update(); };
+const CONCEPT = /("concept"\s*:\s*)"[^"]*"/, same = (t) => t.trim().replace(CONCEPT, '$1""');
+const isExample = () => Object.values(EXAMPLES).some((t) => same(t) === same(src.value));
+
+$("concept").addEventListener("change", (e) => {
+  const v = e.target.value, re = CONCEPT;
+  markConcept();
+  if (re.test(src.value)) return setText(src.value.replace(re, `$1"${v}"`));
+  const p = parse();
+  if (p.deck && typeof p.deck === "object") setText(JSON.stringify({ ...p.deck, concept: v }, null, 2));
+});
+$("example").addEventListener("change", (e) => {
+  const v = e.target.value; e.target.value = "";
+  if (!v) return;
+  const mine = src.value.trim() && !isExample();
+  if (mine && !ask("지금 적어 둔 내용이 예시로 바뀝니다. 계속할까요?")) return;
+  setText(EXAMPLES[v].replace(CONCEPT, `$1"${$("concept").value}"`));
+});
+$("add").addEventListener("change", (e) => {
+  const v = e.target.value; e.target.value = "";
+  if (!v) return;
+  const p = parse();
+  if (p.error || !Array.isArray(p.deck.slides)) return note("지금 내용을 읽을 수 없어 쪽을 더하지 못했습니다. 먼저 고칠 곳을 고쳐 주세요.");
+  p.deck.slides.push(sampleSlides.find((s) => s.layout === v));
+  setText(JSON.stringify(p.deck, null, 2));
+  $("grid").lastChild.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+// 디자인 카탈로그는 이 화면에서 누르고 들어온 탭에서만 연다. 주소를 직접 치고 들어오면 이 화면으로 돌려보낸다.
+// 이 버튼은 사이트의 첫 화면(…/ 또는 …/index.html)의 1단계에서만 보인다. 다른 주소이거나 2·3단계에서는 숨긴다.
+// GitHub Pages는 /<저장소 이름>/ 아래에서 열리므로 경로 끝만 본다.
+const ROOT_PAGE = /\/(index\.html)?$/.test(location.pathname);
+$("toCatalog").addEventListener("click", () => { try { sessionStorage.setItem("bo-ppt-catalog.via", "1"); } catch (e) {} });
+$("cols").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  grid.classList.toggle("two", b.dataset.n === "2");
+  $("cols").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+});
+// 클립보드 API가 막힌 환경(오래된 브라우저, 권한 거부)에서는 옛 방식으로 한 번 더 해 본다.
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.cssText = "position:fixed;left:-9999px;top:0";
+  document.body.append(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  ta.remove();
+  return ok;
+}
+$("prompt").addEventListener("click", async (e) => {
+  const text = require("prompt").buildPrompt({ LAYOUTS, THEMES, concept: $("concept").value, example: EXAMPLES.mini });
+  if (await copyText(text)) return setCopied(true);
+  e.target.textContent = "복사하지 못했습니다";
+  setTimeout(() => (e.target.textContent = "지침 복사"), 1600);
+});
+$("copy").addEventListener("click", async (e) => {
+  const text = "아래를 고쳐서 JSON 전체를 다시 써 줘.\n" + lastErrors.map((m) => "- " + m).join("\n");
+  e.target.textContent = (await copyText(text)) ? "복사했습니다" : "복사하지 못했습니다";
+  setTimeout(() => (e.target.textContent = "고칠 곳 복사"), 1600);
+});
+
+const note = (html) => { $("note").hidden = !html; $("note").innerHTML = html || ""; };
+// 내려받기는 둘 다 브라우저 안에서 만든다. 서버로 보내지 않는다.
+// 쪽마다 1600×900 크기로 보이지 않게 그린 뒤, PPTX는 그려진 상자·글자·선을 읽어 PowerPoint 도형으로 옮기고(lib/pptx.js), PNG는 그 문서를 그대로 그림으로 굽는다.
+function renderDoc(html) {
+  return new Promise((res) => {
+    const f = document.createElement("iframe");
+    f.style.cssText = "position:fixed;left:-20000px;top:0;width:1600px;height:900px;border:0;opacity:0;pointer-events:none";
+    f.onload = () => res(f);
+    f.srcdoc = html;
+    document.body.append(f);
+  });
+}
+// 지금 내용을 쪽마다 그려서 fn(그려진 문서 목록, 덱)에 넘긴다.
+async function withDocs(fn) {
+  const p = parse();
+  if (p.error) throw new Error(p.error);
+  const { errors, slides, theme } = checkDeck(p.deck, LAYOUTS, THEMES);
+  if (errors.length) throw new Error("고칠 곳이 남아 있습니다.");
+  const frames = [];
+  try {
+    for (const x of slides) frames.push(await renderDoc(x.layout.render(x.content).html(theme)));
+    return await fn(frames.map((f) => f.contentDocument), p.deck);
+  } finally { frames.forEach((f) => f.remove()); }
+}
+const fileName = (deck) => String(deck.title || "발표자료").replace(/[\\/:*?"<>|]+/g, "-").trim() || "발표자료";
+// 다른 사이트의 틀 안에 실려 있으면(예: claude.ai에 올린 화면) 브라우저가 내려받기와 확인 창을 막는다.
+// 그때는 그 사이트가 주는 저장 기능(claude.use("downloads"))을 쓰고, 확인 창은 묻지 않고 넘어간다.
+const framed = window.self !== window.top;
+const ask = (msg) => framed || confirm(msg);
+async function save(blob, name) {
+  let dl = null;
+  try { if (window.claude && window.claude.use) dl = await Promise.race([window.claude.use("downloads"), new Promise((r) => setTimeout(() => r(null), 5000))]); } catch (e) {}
+  if (dl) { try { await dl.save({ filename: name, data: blob }); return; } catch (e) { throw new Error(e && e.code === "declined" ? "저장을 취소했습니다." : "저장하지 못했습니다. " + ((e && e.message) || "")); } }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+const makePptx = () => withDocs(async (docs, deck) => ({ pptx: await require("pptx").buildPptx(docs, { title: deck.title }), name: fileName(deck) }));
+
+// 그려진 문서 하나를 PNG로 굽는다. 문서를 SVG 안에 넣어 그림으로 읽은 뒤 캔버스에 그린다. 배율 2는 3200×1800이다.
+function docPng(doc, scale = 2) {
+  return new Promise((res, rej) => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(doc.documentElement)}</foreignObject></svg>`;
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement("canvas");
+      cv.width = 1600 * scale; cv.height = 900 * scale;
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      cv.toBlob((b) => (b ? res(b) : rej(new Error("그림으로 바꾸지 못했습니다."))), "image/png");
+    };
+    img.onerror = () => rej(new Error("이 브라우저에서는 슬라이드를 그림으로 바꿀 수 없습니다."));
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  });
+}
+// 한 쪽이면 PNG 하나, 여러 쪽이면 01.png, 02.png …를 zip 하나로 묶는다(JSZip은 pptxgenjs 번들에 들어 있다).
+const makePngs = () => withDocs(async (docs, deck) => {
+  const pngs = [];
+  for (const d of docs) pngs.push(await docPng(d));
+  if (pngs.length === 1) return { blob: pngs[0], name: fileName(deck) + ".png" };
+  if (typeof JSZip === "undefined") throw new Error("묶음 파일을 만드는 도구를 불러오지 못했습니다(pptxgen.bundle.js가 같은 폴더에 있어야 합니다).");
+  const zip = new JSZip();
+  pngs.forEach((b, i) => zip.file(String(i + 1).padStart(2, "0") + ".png", b));
+  return { blob: await zip.generateAsync({ type: "blob" }), name: fileName(deck) + ".zip" };
+});
+// 내려받기 전에 무엇을 받는지 알리는 창. 확인하면 true를 돌려준다.
+const SVG = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const DLG = {
+  png: {
+    icon: SVG('<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/>'),
+    title: "이미지(PNG)로 저장",
+    msg: "프레젠테이션 페이지들을 이미지로 저장합니다. 디자인이 예쁘지만 수정할 수 없습니다.",
+    tip: SVG('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>') + "<span>쪽이 여럿이면 쪽마다 PNG 한 장씩, zip 파일 하나로 묶어 받습니다.</span>",
+    ok: "PNG로 저장",
+  },
+  pptx: {
+    icon: SVG('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 17v-5h2.5a1.5 1.5 0 0 1 0 3H9"/>'),
+    title: "PowerPoint(PPTX)로 저장",
+    msg: "프레젠테이션을 수정 가능한 PPTX로 변환하여 저장합니다.",
+    tip: SVG('<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/>') + "<span>일부 렌더링이 깨질 수 있어 확인이 필요합니다.</span>",
+    ok: "PPTX로 저장",
+    warn: true,
+  },
+};
+function askDownload(kind) {
+  const d = DLG[kind], dlg = $("dlg");
+  dlg.className = "dlg" + (d.warn ? " warn" : "");
+  $("dlgIc").innerHTML = d.icon; $("dlgT").textContent = d.title; $("dlgM").textContent = d.msg; $("dlgTip").innerHTML = d.tip; $("dlgOk").textContent = d.ok;
+  return new Promise((done) => {
+    dlg.addEventListener("close", () => done(dlg.returnValue === "yes"), { once: true });
+    dlg.returnValue = "";
+    dlg.showModal();
+    $("dlgOk").focus();
+  });
+}
+// 창 바깥(어두운 곳)을 누르면 닫는다.
+$("dlg").addEventListener("click", (e) => { if (e.target === $("dlg")) $("dlg").close("no"); });
+
+$("export").addEventListener("click", async () => {
+  if (!(await askDownload("png"))) return;
+  const btn = $("export");
+  btn.disabled = true; btn.textContent = "만드는 중…";
+  try {
+    const { blob, name } = await makePngs();
+    await save(blob, name);
+    note(name.endsWith(".zip") ? "쪽마다 PNG 한 장씩을 zip 파일 하나로 묶어 내려받았습니다." : "PNG 파일을 내려받았습니다.");
+  } catch (e) { note("PNG를 만들지 못했습니다. " + esc(e.message)); }
+  btn.textContent = "PNG 내려받기";
+  update();
+});
+$("pptx").addEventListener("click", async () => {
+  if (!(await askDownload("pptx"))) return;
+  const btn = $("pptx");
+  btn.disabled = true; btn.textContent = "만드는 중…";
+  try {
+    const { pptx, name } = await makePptx();
+    await save(await require("pptx").exportPptx(pptx), name + ".pptx");
+    note("PPTX 파일을 내려받았습니다. PowerPoint에서 글자와 도형을 고칠 수 있습니다. 글꼴은 Pretendard를 쓰며, 여는 PC에 없으면 다른 글꼴로 바뀌어 줄바꿈이 조금 달라질 수 있습니다.");
+  } catch (e) { note("PPTX를 만들지 못했습니다. " + esc(e.message)); }
+  btn.textContent = "PPTX 내려받기";
+  update();
+});
+
+// ---- 단계 이동 ----
+// 1 디자인 고르기 → 2 지침 복사(복사해야 다음이 열린다) → 3 붙여 넣고 확인하기. 지나온 단계는 위 진행 표시로 돌아갈 수 있다.
+const STEP = "bo-ppt-catalog.step";
+let reach = 1;
+function go(n) {
+  reach = Math.max(reach, n);
+  document.body.dataset.step = n;
+  $("toCatalog").hidden = !ROOT_PAGE || n !== 1;
+  try { localStorage.setItem(STEP, String(n)); } catch (e) {}
+  document.querySelectorAll(".stp").forEach((el) => {
+    const s = +el.dataset.s;
+    el.className = "stp" + (s < n ? " done" : s === n ? " now" : "");
+    el.firstElementChild.disabled = s > reach || s === n;
+    el.querySelector(".no").textContent = s < n ? "✓" : s;
+  });
+  if (n === 1) document.querySelectorAll(".hsw").forEach(edge);
+  if (n === 3) requestAnimationFrame(() => grid.querySelectorAll(".fr").forEach(fit));
+}
+document.querySelectorAll(".stp button").forEach((b) => b.addEventListener("click", () => go(+b.parentElement.dataset.s)));
+
+// 1 디자인 고르기: 디자인마다 한 줄, 견본 전체를 옆으로 넘겨 본다.
+const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+$("rows").innerHTML = THEMES.map((t) => `<section class="crow" data-c="${cid(t)}"><div class="chd"><span class="no">${cid(t).toUpperCase()}</span><h2>${esc(t.name)}</h2><span class="use">${esc(t.use)}</span><span class="sp"></span><button class="pick"></button></div>
+<div class="hsw atl"><div class="hs" tabindex="0" role="group" aria-label="${esc(t.name)} 견본 ${LAYOUTS.length}쪽">${LAYOUTS.map((l) => `<figure><img width="340" height="191" decoding="async" data-src="${t.id}/thumb/${l.key}.webp" alt=""><figcaption>${l.key.toUpperCase()} ${esc(l.name)}</figcaption></figure>`).join("")}</div>
+<button class="ar l" aria-label="앞쪽 보기">${ARROW}</button><button class="ar r" aria-label="다음 쪽 보기">${ARROW}</button></div></section>`).join("");
+// 양 끝에 닿으면 그쪽 화살표와 흐림을 없앤다.
+function edge(w) {
+  const s = w.firstElementChild;
+  w.classList.toggle("atl", s.scrollLeft < 4);
+  w.classList.toggle("atr", s.scrollLeft + s.clientWidth > s.scrollWidth - 4);
+}
+document.querySelectorAll(".hsw").forEach((w) => {
+  w.firstElementChild.addEventListener("scroll", () => edge(w), { passive: true });
+  w.querySelectorAll(".ar").forEach((b) => b.addEventListener("click", () => w.firstElementChild.scrollBy({ left: (b.classList.contains("l") ? -1 : 1) * 708, behavior: "smooth" })));
+});
+// 그림은 줄이 화면 가까이 오면 그때 넣는다. 처음에는 보이는 몇 장만, 옆으로 넘기기 시작하면 나머지를 넣는다.
+// (브라우저의 loading=lazy는 화면 아래 여러 줄까지 미리 받아서 첫 화면이 느렸다.)
+const FIRST = 5;
+const fill = (row, all) => row.querySelectorAll("img[data-src]").forEach((im, i) => { if (all || i < FIRST) { im.src = im.dataset.src; im.removeAttribute("data-src"); } });
+const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { fill(e.target, false); near.unobserve(e.target); } }), { root: document.querySelector("#v1 .scroll"), rootMargin: "300px 0px" });
+document.querySelectorAll(".crow").forEach((row) => {
+  near.observe(row);
+  row.querySelector(".hs").addEventListener("scroll", () => fill(row, true), { once: true, passive: true });
+});
+function markConcept() {
+  const v = $("concept").value, t = THEMES.find((x) => cid(x) === v);
+  document.querySelectorAll(".crow").forEach((r) => {
+    const on = r.dataset.c === v;
+    r.classList.toggle("on", on);
+    r.querySelector(".pick").textContent = on ? "✓ 선택했습니다" : "이 디자인 선택";
+  });
+  $("chosen").textContent = t ? `${v.toUpperCase()} ${t.name}` : "";
+}
+$("rows").addEventListener("click", (e) => {
+  const b = e.target.closest(".pick");
+  if (!b) return;
+  $("concept").value = b.closest(".crow").dataset.c;
+  $("concept").dispatchEvent(new Event("change"));
+});
+$("start").addEventListener("click", () => go(2));
+$("peek").addEventListener("click", () => {
+  if (src.value.trim() && !isExample() && !ask("지금 적어 둔 내용이 예시로 바뀝니다. 계속할까요?")) return;
+  setText(EXAMPLES.sample.replace(CONCEPT, `$1"${$("concept").value}"`));
+  go(3);
+});
+
+// 2 지침 복사: 복사하기 전에는 다음 단추가 잠겨 있다.
+function setCopied(on) {
+  $("v2").classList.toggle("copied", on);
+  $("got").disabled = !on;
+  $("prompt").textContent = on ? "✓ 복사했습니다 (다시 복사)" : "지침 복사";
+  $("prompt").className = on ? "btn line" : "btn";
+}
+// 붙여 넣을 칸을 비워서 연다. 이용자가 넣어 둔 내용은 지우지 않는다.
+function toPaste() {
+  if (isExample()) setText("");
+  go(3);
+  src.focus();
+}
+$("got").addEventListener("click", toPaste);
+$("have").addEventListener("click", toPaste);
+$("back1").addEventListener("click", () => go(1));
+$("back2").addEventListener("click", () => go(2));
+
+let saved = null, at = 0;
+try { saved = localStorage.getItem(KEY); at = +localStorage.getItem(STEP) || 0; } catch (e) {}
+setText(saved && saved.trim() ? saved : EXAMPLES.mini);
+markConcept();
+// 자기 내용을 넣어 둔 채 다시 온 사람은 3단계에서 이어 간다. 주소 끝에 #3처럼 적어도 그 단계로 간다.
+const want = +location.hash.slice(1);
+if (want >= 1 && want <= 3) go(want); else if (at === 3 && !isExample()) go(3); else go(1);
+</script>
+</body>
+</html>

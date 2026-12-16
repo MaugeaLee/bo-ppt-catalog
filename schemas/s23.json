@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "s23.json",
+  "title": "S23 문제 카드 + 사례 칸",
+  "description": "보고형 레이아웃. 글자 표기는 두 가지만 쓴다: **강조**, 줄바꿈(\\n). HTML은 쓰지 않는다. 글자 수 한도는 한글 기준이며 영문·숫자는 약 0.6자, 공백은 약 0.3자로 센다(x-maxWidth, x-maxLines).",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "const": "s23"
+    },
+    "eyebrow": {
+      "type": "string",
+      "description": "쪽 머리말. 예: 01 · 개요 (최대 24자)",
+      "x-maxWidth": 24
+    },
+    "title": {
+      "type": "string",
+      "description": "결론 제목. 이 쪽이 말하는 한 문장을 그대로 쓴다. **강조** 표기 가능 (최대 2줄, 한 줄 30자. 줄바꿈은 \\n)",
+      "x-maxWidth": 30,
+      "x-maxLines": 2
+    },
+    "chart": {
+      "type": "object",
+      "description": "왼쪽 위 개념도. 고르게 와야 하는 것(위 줄)과 실제로 온 모양(아래 줄)을 눈금으로 견준다. 시간 간격 문제가 아니면 쓰지 않는다",
+      "properties": {
+        "expect": {
+          "type": "string",
+          "description": "위 줄 이름. 예: 필요한 입력 (최대 8자)",
+          "x-maxWidth": 8
+        },
+        "actual": {
+          "type": "string",
+          "description": "아래 줄 이름. 예: 실제 도착 (최대 8자)",
+          "x-maxWidth": 8
+        },
+        "issues": {
+          "type": "array",
+          "description": "아래 줄에서 짚는 문제. 번호는 자동으로 붙는다 (1~3개)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "문제 이름 (최대 6자)",
+                "x-maxWidth": 6
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "uneven",
+                  "gap",
+                  "burst"
+                ],
+                "description": "아래 줄의 모양. uneven=간격이 들쭉날쭉, gap=빈 구간, burst=한꺼번에 몰림"
+              }
+            },
+            "required": [
+              "title",
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "note": {
+          "type": "string",
+          "description": "그림 아래 작은 글. 예: 개념도 (실측 값 아님) (최대 16자)",
+          "x-maxWidth": 16
+        }
+      },
+      "required": [
+        "expect",
+        "actual",
+        "issues"
+      ],
+      "additionalProperties": false
+    },
+    "problems": {
+      "type": "array",
+      "description": "문제 카드. 번호는 자동으로 붙는다 (2~4개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "문제 제목 (최대 14자)",
+            "x-maxWidth": 14
+          },
+          "desc": {
+            "type": "string",
+            "description": "문제 설명 (최대 2줄, 한 줄 19자. 줄바꿈은 \\n)",
+            "x-maxWidth": 19,
+            "x-maxLines": 2
+          }
+        },
+        "required": [
+          "title",
+          "desc"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 4
+    },
+    "side": {
+      "type": "object",
+      "description": "오른쪽 칸: 문제가 실제로 드러난 사례",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "오른쪽 칸 제목. 예: 현장에서 겪은 일 (최대 14자)",
+          "x-maxWidth": 14
+        },
+        "cases": {
+          "type": "array",
+          "description": "사례 (1~3개)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "사례 이름 (최대 8자)",
+                "x-maxWidth": 8
+              },
+              "desc": {
+                "type": "string",
+                "description": "사례 설명 (최대 2줄, 한 줄 18자. 줄바꿈은 \\n)",
+                "x-maxWidth": 18,
+                "x-maxLines": 2
+              },
+              "todo": {
+                "type": "boolean",
+                "description": "true면 자료에 없어서 이용자가 나중에 채울 자리다. 점선 칸에 '입력 필요'를 붙여 그린다. 글에는 무엇을 채울지 쓴다"
+              }
+            },
+            "required": [
+              "title",
+              "desc"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "title",
+        "cases"
+      ],
+      "additionalProperties": false
+    },
+    "message": {
+      "type": "string",
+      "description": "쪽 아래 요약 한 줄. **강조** 표기 가능 (최대 54자)",
+      "x-maxWidth": 54
+    }
+  },
+  "required": [
+    "layout",
+    "title",
+    "problems",
+    "side"
+  ],
+  "additionalProperties": false
+}

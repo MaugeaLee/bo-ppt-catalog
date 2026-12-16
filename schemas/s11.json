@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "s11.json",
+  "title": "S11 글머리 2단 (전 → 후)",
+  "description": "본문형 레이아웃. 글자 표기는 두 가지만 쓴다: **강조**, 줄바꿈(\\n). HTML은 쓰지 않는다. 글자 수 한도는 한글 기준이며 영문·숫자는 약 0.6자, 공백은 약 0.3자로 센다(x-maxWidth, x-maxLines).",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "const": "s11"
+    },
+    "eyebrow": {
+      "type": "string",
+      "description": "쪽 머리말. 예: 01 · 개요 (최대 24자)",
+      "x-maxWidth": 24
+    },
+    "title": {
+      "type": "string",
+      "description": "쪽 제목. **강조** 표기 가능 (최대 30자)",
+      "x-maxWidth": 30
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "제목 아래 한 줄 설명 (최대 60자)",
+      "x-maxWidth": 60
+    },
+    "before": {
+      "type": "object",
+      "description": "왼쪽 단: 이전 모습. 흐리게 그린다",
+      "properties": {
+        "tag": {
+          "type": "string",
+          "description": "꼬리표. 예: 적용 전 (최대 6자)",
+          "x-maxWidth": 6
+        },
+        "title": {
+          "type": "string",
+          "description": "단 제목 (최대 17자)",
+          "x-maxWidth": 17
+        },
+        "items": {
+          "type": "array",
+          "description": "글머리 항목 (3개)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "글머리 (최대 21자)",
+                "x-maxWidth": 21
+              },
+              "desc": {
+                "type": "string",
+                "description": "설명 (최대 24자)",
+                "x-maxWidth": 24
+              }
+            },
+            "required": [
+              "title",
+              "desc"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "tag",
+        "title",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "after": {
+      "type": "object",
+      "description": "오른쪽 단: 바뀐 모습",
+      "properties": {
+        "tag": {
+          "type": "string",
+          "description": "꼬리표. 예: 적용 전 (최대 6자)",
+          "x-maxWidth": 6
+        },
+        "title": {
+          "type": "string",
+          "description": "단 제목 (최대 17자)",
+          "x-maxWidth": 17
+        },
+        "items": {
+          "type": "array",
+          "description": "글머리 항목 (3개)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "글머리 (최대 21자)",
+                "x-maxWidth": 21
+              },
+              "desc": {
+                "type": "string",
+                "description": "설명 (최대 24자)",
+                "x-maxWidth": 24
+              }
+            },
+            "required": [
+              "title",
+              "desc"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "tag",
+        "title",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "message": {
+      "type": "string",
+      "description": "쪽 아래 요약 한 줄. **강조** 표기 가능 (최대 54자)",
+      "x-maxWidth": 54
+    },
+    "footer": {
+      "type": "object",
+      "description": "바닥글",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "바닥글 왼쪽 글 (최대 60자)",
+          "x-maxWidth": 60
+        },
+        "page": {
+          "type": "string",
+          "description": "쪽 번호. 예: 02 / 10 (최대 8자)",
+          "x-maxWidth": 8
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "layout",
+    "title",
+    "before",
+    "after"
+  ],
+  "additionalProperties": false
+}

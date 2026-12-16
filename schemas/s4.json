@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "s4.json",
+  "title": "S4 맞물린 화살표 띠",
+  "description": "도식형 레이아웃. 글자 표기는 두 가지만 쓴다: **강조**, 줄바꿈(\\n). HTML은 쓰지 않는다. 글자 수 한도는 한글 기준이며 영문·숫자는 약 0.6자, 공백은 약 0.3자로 센다(x-maxWidth, x-maxLines).",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "const": "s4"
+    },
+    "eyebrow": {
+      "type": "string",
+      "description": "쪽 머리말. 예: 01 · 개요 (최대 24자)",
+      "x-maxWidth": 24
+    },
+    "title": {
+      "type": "string",
+      "description": "쪽 제목. **강조** 표기 가능 (최대 30자)",
+      "x-maxWidth": 30
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "제목 아래 한 줄 설명 (최대 60자)",
+      "x-maxWidth": 60
+    },
+    "steps": {
+      "type": "array",
+      "description": "화살표 띠의 단계 (6개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "icon": {
+            "type": "string",
+            "enum": [
+              "robot",
+              "amr",
+              "plc",
+              "down",
+              "cpu",
+              "server",
+              "hub",
+              "db",
+              "archive",
+              "monitor",
+              "spark",
+              "swap",
+              "eye",
+              "route",
+              "check",
+              "arrow",
+              "photo"
+            ],
+            "description": "아이콘 이름"
+          },
+          "title": {
+            "type": "string",
+            "description": "단계 이름 (최대 4자)",
+            "x-maxWidth": 4
+          },
+          "desc": {
+            "type": "string",
+            "description": "단계 설명 (최대 7자)",
+            "x-maxWidth": 7
+          },
+          "output": {
+            "type": "object",
+            "description": "이 단계에서 나오는 것. 단계 아래 카드에 쓴다",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "이름 (최대 9자)",
+                "x-maxWidth": 9
+              },
+              "desc": {
+                "type": "string",
+                "description": "설명 (최대 11자)",
+                "x-maxWidth": 11
+              }
+            },
+            "required": [
+              "title",
+              "desc"
+            ],
+            "additionalProperties": false
+          },
+          "link": {
+            "type": "string",
+            "description": "다음 단계로 이어지는 연결 이름. 마지막 단계에는 쓰지 않는다 (최대 11자)",
+            "x-maxWidth": 11
+          }
+        },
+        "required": [
+          "icon",
+          "title",
+          "desc",
+          "output"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "control": {
+      "type": "object",
+      "description": "띠 위쪽을 거꾸로 흐르는 점선",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "이름 (최대 5자)",
+          "x-maxWidth": 5
+        },
+        "stops": {
+          "type": "array",
+          "description": "거치는 곳. 흐르는 순서대로 쓴다 (2~4개)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 6,
+                "description": "몇 번째 단계 위에 놓는지"
+              },
+              "text": {
+                "type": "string",
+                "description": "하는 일. 번호는 자동으로 붙는다 (최대 10자)",
+                "x-maxWidth": 10
+              }
+            },
+            "required": [
+              "step",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "label",
+        "stops"
+      ],
+      "additionalProperties": false
+    },
+    "points": {
+      "type": "array",
+      "description": "아래쪽 요점 카드 (3개)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "icon": {
+            "type": "string",
+            "enum": [
+              "robot",
+              "amr",
+              "plc",
+              "down",
+              "cpu",
+              "server",
+              "hub",
+              "db",
+              "archive",
+              "monitor",
+              "spark",
+              "swap",
+              "eye",
+              "route",
+              "check",
+              "arrow",
+              "photo"
+            ],
+            "description": "아이콘 이름"
+          },
+          "title": {
+            "type": "string",
+            "description": "요점 (최대 13자)",
+            "x-maxWidth": 13
+          },
+          "desc": {
+            "type": "string",
+            "description": "설명 (최대 17자)",
+            "x-maxWidth": 17
+          },
+          "alt": {
+            "type": "boolean",
+            "description": "true면 두 번째 강조색으로 그린다"
+          }
+        },
+        "required": [
+          "icon",
+          "title",
+          "desc"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 3
+    }
+  },
+  "required": [
+    "layout",
+    "title",
+    "steps",
+    "points"
+  ],
+  "additionalProperties": false
+}

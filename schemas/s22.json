@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "s22.json",
+  "title": "S22 전후 흐름 + 고민 카드",
+  "description": "보고형 레이아웃. 글자 표기는 두 가지만 쓴다: **강조**, 줄바꿈(\\n). HTML은 쓰지 않는다. 글자 수 한도는 한글 기준이며 영문·숫자는 약 0.6자, 공백은 약 0.3자로 센다(x-maxWidth, x-maxLines).",
+  "type": "object",
+  "properties": {
+    "layout": {
+      "const": "s22"
+    },
+    "eyebrow": {
+      "type": "string",
+      "description": "쪽 머리말. 예: 01 · 개요 (최대 24자)",
+      "x-maxWidth": 24
+    },
+    "title": {
+      "type": "string",
+      "description": "결론 제목. 이 쪽이 말하는 한 문장을 그대로 쓴다. **강조** 표기 가능 (최대 2줄, 한 줄 30자. 줄바꿈은 \\n)",
+      "x-maxWidth": 30,
+      "x-maxLines": 2
+    },
+    "before": {
+      "type": "object",
+      "description": "위 칸: 이전 모습. 흐리게 그린다",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "칸 이름. 예: 이전 (최대 8자)",
+          "x-maxWidth": 8
+        },
+        "desc": {
+          "type": "string",
+          "description": "설명 (최대 2줄, 한 줄 19자. 줄바꿈은 \\n)",
+          "x-maxWidth": 19,
+          "x-maxLines": 2
+        },
+        "steps": {
+          "type": "array",
+          "description": "이전 흐름의 단계 (1~5개)",
+          "items": {
+            "type": "string",
+            "description": "단계 이름 (최대 7자)",
+            "x-maxWidth": 7
+          },
+          "minItems": 1,
+          "maxItems": 5
+        }
+      },
+      "required": [
+        "title",
+        "desc",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "after": {
+      "type": "object",
+      "description": "아래 칸: 지금 모습",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "칸 이름. 예: 지금 (최대 8자)",
+          "x-maxWidth": 8
+        },
+        "desc": {
+          "type": "string",
+          "description": "설명 (최대 2줄, 한 줄 19자. 줄바꿈은 \\n)",
+          "x-maxWidth": 19,
+          "x-maxLines": 2
+        },
+        "steps": {
+          "type": "array",
+          "description": "지금 흐름의 단계 (2~5개)",
+          "items": {
+            "type": "string",
+            "description": "단계 이름 (최대 7자)",
+            "x-maxWidth": 7
+          },
+          "minItems": 2,
+          "maxItems": 5
+        },
+        "keep": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4,
+          "description": "앞에서 몇 단계가 이전과 같은지. 그 단계는 흰 상자, 나머지는 강조 상자로 그린다"
+        },
+        "keepLabel": {
+          "type": "string",
+          "description": "이어 온 단계 아래 글. 예: 기존 역량 (최대 10자)",
+          "x-maxWidth": 10
+        },
+        "newLabel": {
+          "type": "string",
+          "description": "새 단계 아래 글. 예: 새로 넓힌 범위 (최대 14자)",
+          "x-maxWidth": 14
+        }
+      },
+      "required": [
+        "title",
+        "desc",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "points": {
+      "type": "object",
+      "description": "아래쪽 번호 카드",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "카드 위 작은 제목. 예: 이 과정에서 고민한 것 (최대 20자)",
+          "x-maxWidth": 20
+        },
+        "cards": {
+          "type": "array",
+          "description": "번호 카드. 번호는 자동으로 붙는다 (2~3개)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "카드 제목 (최대 14자)",
+                "x-maxWidth": 14
+              },
+              "desc": {
+                "type": "string",
+                "description": "설명 (최대 2줄, 한 줄 20자. 줄바꿈은 \\n)",
+                "x-maxWidth": 20,
+                "x-maxLines": 2
+              },
+              "chip": {
+                "type": "string",
+                "description": "카드 아래 꼬리표. 예: 핵심 숫자 (최대 13자)",
+                "x-maxWidth": 13
+              }
+            },
+            "required": [
+              "title",
+              "desc"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "cards"
+      ],
+      "additionalProperties": false
+    },
+    "message": {
+      "type": "string",
+      "description": "쪽 아래 요약 한 줄. **강조** 표기 가능 (최대 54자)",
+      "x-maxWidth": 54
+    }
+  },
+  "required": [
+    "layout",
+    "title",
+    "before",
+    "after",
+    "points"
+  ],
+  "additionalProperties": false
+}
