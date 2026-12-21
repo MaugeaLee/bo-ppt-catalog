@@ -34,11 +34,11 @@ for (const th of THEMES) {
   // 만들어 보기 화면의 카드용 작은 그림. PNG가 새로 생긴 것만 맨 끝에 한꺼번에 굽는다(nocap이어도 PNG가 있으면 만든다).
   THUMBS.push(...SAMPLES.map((sm) => ({ png: path.join(dir, "png", sm.key + ".png"), webp: path.join(dir, "thumb", sm.key + ".webp") })).filter((j) => stale(j.png, j.webp)));
   const n = th.id.slice(1, 3);
-  fs.writeFileSync(path.join(dir, "index.html"), `<!doctype html><html lang="ko"><head><meta charset="utf-8">${guard("../")}<title>C${n} ${th.name}</title><style>${PAGE}.g{display:grid;grid-template-columns:1fr 1fr;gap:26px}.cap{display:flex;align-items:center;gap:12px;margin-top:12px}</style></head><body>
+  fs.writeFileSync(path.join(dir, "index.html"), `<!doctype html><html lang="ko"><head><meta charset="utf-8">${guard("../studio.html")}<title>C${n} ${th.name}</title><style>${PAGE}.g{display:grid;grid-template-columns:1fr 1fr;gap:26px}.cap{display:flex;align-items:center;gap:12px;margin-top:12px}</style></head><body>
 <h1>C${n} · ${th.name}</h1><div class="lead">${th.tag} — ${th.use} &nbsp;·&nbsp; <a href="../catalog.html" style="color:#2563EB;font-weight:700">← 컨셉 목록</a></div>
 <div class="g">${SAMPLES.map((sm, i) => `<div><div class="im"><img src="png/${sm.key}.png"></div><div class="cap"><span class="id">C${n}-S${i + 1}</span><h3 style="font-size:21px">${sm.name}</h3></div></div>`).join("")}</div></body></html>`, "utf8");
 }
-fs.writeFileSync(path.join(ROOT, "catalog.html"), `<!doctype html><html lang="ko"><head><meta charset="utf-8">${guard("./")}<title>디자인 컨셉 카탈로그</title><style>${PAGE}
+fs.writeFileSync(path.join(ROOT, "catalog.html"), `<!doctype html><html lang="ko"><head><meta charset="utf-8">${guard("./studio.html")}<title>디자인 컨셉 카탈로그</title><style>${PAGE}
 .row{background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(14,34,56,.07);padding:24px 26px 26px;margin-bottom:26px}
 .hd{display:flex;align-items:center;gap:16px;margin-bottom:18px}.hd em{margin-left:auto}
 .th{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 14px}.th .im{border-radius:10px;box-shadow:0 0 0 1px #E3E9F1}.th span{display:block;font-size:14.5px;font-weight:600;color:#7B8A9A;margin-top:7px;text-align:center}
@@ -46,9 +46,9 @@ fs.writeFileSync(path.join(ROOT, "catalog.html"), `<!doctype html><html lang="ko
 <div class="top"><div><h1>디자인 컨셉 카탈로그</h1><div class="lead">같은 내용 24쪽을 컨셉만 바꿔 그렸습니다. 1~5쪽은 도식형, 6~12쪽은 제목·부제·본문 위주의 본문형, 13~16쪽은 이용자가 PowerPoint에서 사진을 넣는 사진형, 17~20쪽은 단계·구역 수에 맞춰 폭을 나누는 도식형, 21~24쪽은 두 줄 결론 제목 아래 도식과 설명 카드를 놓는 보고형입니다. 컨셉을 누르면 크게 볼 수 있습니다.</div></div><a class="try" href="index.html">내 내용으로 만들어 보기 →</a></div>
 ${THEMES.map((th) => { const n = th.id.slice(1, 3); return `<a class="row" href="${th.id}/index.html" style="display:block"><div class="hd"><span class="id">C${n}</span><div><h3>${th.name}</h3><p>${th.tag}</p></div><em>어울리는 곳: ${th.use}</em></div><div class="th">${SAMPLES.map((sm) => `<div><div class="im"><img src="${th.id}/png/${sm.key}.png"></div><span>${sm.name}</span></div>`).join("")}</div></a>`; }).join("\n")}
 </body></html>`, "utf8");
-// 첫 화면은 만들어 보기다. 옛 주소(try.html)로 온 사람은 첫 화면으로 넘긴다(#3 같은 단계 표시도 그대로 넘긴다).
-fs.writeFileSync(path.join(ROOT, "index.html"), buildStudio(), "utf8");
-fs.writeFileSync(path.join(ROOT, "try.html"), `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>발표자료 만들기</title><script>location.replace("index.html" + location.hash)</script></head><body><a href="index.html">발표자료 만들기로 가기</a></body></html>`, "utf8");
-// PPTX로 내려받기에 쓰는 pptxgenjs 번들. index.html이 같은 폴더에서 읽는다.
+// 만들어 보기 화면은 studio.html이다(index.html은 랜딩이며 landing/build.js가 만든다). 옛 주소(try.html)로 온 사람은 만들어 보기로 넘긴다(#3 같은 단계 표시도 그대로 넘긴다).
+fs.writeFileSync(path.join(ROOT, "studio.html"), buildStudio(), "utf8");
+fs.writeFileSync(path.join(ROOT, "try.html"), `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>발표자료 만들기</title><script>location.replace("studio.html" + location.hash)</script></head><body><a href="studio.html">발표자료 만들기로 가기</a></body></html>`, "utf8");
+// PPTX로 내려받기에 쓰는 pptxgenjs 번들. studio.html이 같은 폴더에서 읽는다.
 fs.copyFileSync(path.join(__dirname, "..", "vendor", "pptxgen.bundle.js"), path.join(ROOT, "pptxgen.bundle.js"));
 makeThumbs(THUMBS).then((n) => console.log("concepts:", THEMES.length, "samples:", SAMPLES.length, "thumbs:", n), (e) => { console.error(e.message); process.exit(1); });

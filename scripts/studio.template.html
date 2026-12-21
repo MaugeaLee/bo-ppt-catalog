@@ -652,9 +652,9 @@ $("add").addEventListener("change", (e) => {
   $("grid").lastChild.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 // 디자인 카탈로그는 이 화면에서 누르고 들어온 탭에서만 연다. 주소를 직접 치고 들어오면 이 화면으로 돌려보낸다.
-// 이 버튼은 사이트의 첫 화면(…/ 또는 …/index.html)의 1단계에서만 보인다. 다른 주소이거나 2·3단계에서는 숨긴다.
+// 이 버튼은 만들어 보기 화면(…/studio.html)의 1단계에서만 보인다. 다른 주소이거나 2·3단계에서는 숨긴다.
 // GitHub Pages는 /<저장소 이름>/ 아래에서 열리므로 경로 끝만 본다.
-const ROOT_PAGE = /\/(index\.html)?$/.test(location.pathname);
+const ROOT_PAGE = /\/studio\.html$/.test(location.pathname);
 $("toCatalog").addEventListener("click", () => { try { sessionStorage.setItem("bo-ppt-catalog.via", "1"); } catch (e) {} });
 $("cols").addEventListener("click", (e) => {
   const b = e.target.closest("button");

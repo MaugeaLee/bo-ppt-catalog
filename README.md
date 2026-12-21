@@ -142,7 +142,7 @@ npm run serve        # 또는 node scripts/serve.js
 - "PNG 내려받기"를 누르면 쪽마다 PNG 한 장(3200×1800)을 zip 하나로 묶어 내려받습니다. 이것도 브라우저 안에서 만듭니다.
 - 적던 내용은 브라우저에 저장되어 새로고침해도 남습니다. 자기 내용을 넣어 둔 채 다시 열면 3단계에서 이어 갑니다. 주소 끝에 `#3`처럼 적으면 그 단계로 바로 갑니다.
 
-미리보기와 PPTX 내려받기는 [catalog/index.html](catalog/index.html)을 파일로 직접 열어도 되고, catalog 폴더를 GitHub Pages 같은 정적 호스팅에 올려도 됩니다(같은 폴더의 pptxgen.bundle.js가 함께 있어야 합니다). 이 저장소는 main에 올라온 catalog/를 GitHub Actions(.github/workflows/pages.yml)로 https://maugealee.github.io/bo-ppt-catalog/ 에 올립니다. 내려받는 파일은 모두 브라우저 안에서 만들어지고 서버에는 아무것도 저장되지 않습니다.
+미리보기와 PPTX 내려받기는 [catalog/studio.html](catalog/studio.html)을 파일로 직접 열어도 되고, catalog 폴더를 GitHub Pages 같은 정적 호스팅에 올려도 됩니다(같은 폴더의 pptxgen.bundle.js가 함께 있어야 합니다). 이 저장소는 main에 올라온 catalog/를 GitHub Actions(.github/workflows/pages.yml)로 https://maugealee.github.io/bo-ppt-catalog/ 에 올립니다. 내려받는 파일은 모두 브라우저 안에서 만들어지고 서버에는 아무것도 저장되지 않습니다.
 
 ### 명령으로 만들기
 

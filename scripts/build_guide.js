@@ -104,7 +104,7 @@ const CHAT = {
       await call("Input.dispatchMouseEvent", { type: "mousePressed", x, y, button: "left", clickCount: 1 });
       await call("Input.dispatchMouseEvent", { type: "mouseReleased", x, y, button: "left", clickCount: 1 });
     };
-    const studio = pathToFileURL(path.join(ROOT, "index.html")).href;
+    const studio = pathToFileURL(path.join(ROOT, "studio.html")).href;
     const chatPage = async (html) => { await call("Emulation.setDeviceMetricsOverride", { width: W, height: 540, deviceScaleFactor: 1, mobile: false }); await load("data:text/html;charset=utf-8," + encodeURIComponent(html)); };
     const studioSize = () => call("Emulation.setDeviceMetricsOverride", { width: VW, height: VH, deviceScaleFactor: 1, mobile: false });
 
