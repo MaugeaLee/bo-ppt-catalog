@@ -108,8 +108,9 @@ body[data-step="3"] #v3{display:grid;grid-template-columns:minmax(360px,38%) min
 .copied #td2{opacity:1;border-color:var(--a);box-shadow:0 0 0 4px var(--abg)}
 .copied #td3{opacity:1}
 .apps{display:flex;gap:8px;flex-wrap:wrap}
-.apps a{font-size:17px;font-weight:700;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;text-decoration:none}
-.apps a:hover{border-color:var(--a)}
+.apps a{display:inline-flex;align-items:center;gap:4px;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px 9px 14px;text-decoration:none}
+.apps a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.apps a:hover{border-color:var(--a);color:var(--ad)}
 #v2:not(.copied) .apps a{pointer-events:none}
 .demo{margin-top:22px;border:1.5px dashed #BCC8D8;border-radius:14px;padding:16px 20px;background:var(--bg)}
 .demo b{font-size:17px;font-weight:700}
@@ -176,6 +177,34 @@ select{height:46px;border-radius:10px;border:1.5px solid var(--line);background:
 .dlg.warn .tip{background:var(--wbg);color:var(--warn)}
 .dlg .row{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
 .dlg .row .btn{font-size:18px;padding:12px 24px}
+/* 사용 방법 안내 창(1단계 제목 오른쪽 ? 단추). 네 쪽을 넘겨 본다. */
+.h1row{display:flex;align-items:center;gap:16px}
+.h1row h1{flex:1}
+.help{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--sub);font-size:22px;font-weight:800;line-height:1}
+.help:hover{border-color:var(--a);color:var(--ad);background:var(--abg)}
+.dlg.guide{width:min(820px,calc(100vw - 32px));max-height:calc(100vh - 24px);overflow:auto}
+.guide .gtop{display:flex;align-items:center;gap:12px}
+.guide .gno{font-size:17px;font-weight:800;color:var(--ad);background:var(--abg);border-radius:999px;padding:6px 14px}
+.guide .gwhere{font-size:17px;font-weight:700;color:var(--sub)}
+.guide .gwhere.out{color:var(--warn)}
+.guide .gx{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);color:var(--sub);font-size:22px;line-height:1}
+.guide .gx:hover{background:var(--abg);color:var(--ad)}
+.guide .gmedia{position:relative;margin-top:14px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--bg);border:1.5px solid var(--line);cursor:pointer}
+.guide .gmedia img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.guide .gmedia img.on{opacity:1}
+.guide .gbar{position:absolute;left:12px;right:12px;bottom:10px;display:flex;gap:6px}
+.guide .gbar i{flex:1;height:5px;border-radius:3px;background:rgba(14,34,56,.22)}
+.guide .gbar i.on{background:var(--a)}
+.guide ol{margin:10px 0 0;padding:0;list-style:none;counter-reset:g;min-height:168px}
+.guide li{counter-increment:g;display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.5;color:var(--ink);padding:5px 8px;border-radius:10px;transition:background .25s}
+.guide li.now{background:var(--abg)}
+.guide li::before{content:counter(g);flex:none;width:28px;height:28px;margin-top:1px;border-radius:50%;background:var(--ink);color:#fff;font-size:16px;font-weight:800;display:grid;place-items:center}
+.guide li b{font-weight:800}
+.guide .gfoot{display:flex;align-items:center;gap:10px;margin-top:20px}
+.guide .gdots{display:flex;gap:8px;margin-right:auto}
+.guide .gdots button{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:var(--line)}
+.guide .gdots button[aria-current=true]{background:var(--a);width:28px;border-radius:999px}
+.guide .gfoot .btn{font-size:18px;padding:12px 24px}
 .note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 18px;font-size:17.5px;line-height:1.5}
 .note b{font-weight:800;margin-right:8px}
 .note span{color:var(--sub)}
@@ -210,7 +239,7 @@ select{height:46px;border-radius:10px;border:1.5px solid var(--line);background:
 <!-- 1 디자인 고르기 -->
 <section class="view" id="v1">
   <div class="scroll"><div class="wrap">
-    <h1>어떤 디자인으로 만들까요?</h1>
+    <div class="h1row"><h1>어떤 디자인으로 만들까요?</h1><button class="help" id="help" aria-label="사용 방법 보기" title="사용 방법 보기">?</button></div>
     <div class="lead">디자인마다 같은 내용을 그려 두었습니다. 줄마다 옆으로 넘겨 보며 비교하고 하나를 고르세요. 나중에 언제든 바꿀 수 있습니다.</div>
     <div id="rows"></div>
   </div></div>
@@ -227,7 +256,7 @@ select{height:46px;border-radius:10px;border:1.5px solid var(--line);background:
   <div class="lead">이 사이트는 AI를 직접 부르지 않습니다. 지침을 복사해서 평소 쓰는 채팅 앱에 자료와 함께 붙여 넣으면 됩니다.</div>
   <div class="todo3">
     <div class="td" id="td1"><div class="k">할 일 1</div><h2>지침 복사하기</h2><p>AI가 슬라이드 내용을 정해진 형식으로 쓰도록 알려 주는 글입니다.</p><button class="btn" id="prompt">지침 복사</button></div>
-    <div class="td" id="td2"><div class="k">할 일 2</div><h2>채팅 앱 열기</h2><p>새 대화를 열고 복사한 지침을 붙여 넣습니다.</p><div class="apps"><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div></div>
+    <div class="td" id="td2"><div class="k">할 일 2</div><h2>채팅 앱 열기</h2><p>새 대화를 열고 복사한 지침을 붙여 넣습니다.</p><div class="apps"><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude 열기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini 열기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9.5 8H16v6.5"/></svg></a></div></div>
     <div class="td" id="td3"><div class="k">할 일 3</div><h2>자료 붙이고 보내기</h2><p>지침 아래에 발표할 자료(보고서, 회의록, 메모)를 붙이거나 파일로 올리고 보냅니다.</p></div>
   </div>
   <div class="demo"><b>채팅 앱에는 이렇게 보내면 됩니다.</b>
@@ -281,6 +310,16 @@ select{height:46px;border-radius:10px;border:1.5px solid var(--line);background:
     <div class="tip" id="dlgTip"></div>
     <div class="row"><button class="btn line" value="no">취소</button><button class="btn" value="yes" id="dlgOk"></button></div>
   </form>
+</dialog>
+<!-- 사용 방법 안내 창. 네 쪽을 넘겨 본다(내용은 아래 GUIDE). -->
+<dialog class="dlg guide" id="guide" aria-labelledby="gT">
+  <div class="in">
+    <div class="gtop"><span class="gno">사이트 사용 방법</span><span class="gwhere" id="gWhere"></span><button class="gx" id="gX" aria-label="닫기">×</button></div>
+    <h2 id="gT"></h2>
+    <div class="gmedia" id="gMedia" hidden></div>
+    <ol id="gList"></ol>
+    <div class="gfoot"><div class="gdots" id="gDots"></div><button class="btn line" id="gPrev">이전</button><button class="btn" id="gNext"></button></div>
+  </div>
 </dialog>
 <script src="pptxgen.bundle.js"></script>
 <script>
@@ -2977,6 +3016,65 @@ function askDownload(kind) {
 }
 // 창 바깥(어두운 곳)을 누르면 닫는다.
 $("dlg").addEventListener("click", (e) => { if (e.target === $("dlg")) $("dlg").close("no"); });
+
+// ---- 사용 방법 안내 창 ----
+// 쪽마다 어디서 하는 일인지(이 사이트 / 내 AI 채팅)를 먼저 보여 준다. 이 사이트가 AI를 부른다고 오해하지 않게 하려는 것이다.
+// media는 그 쪽 위에 차례로 넘겨 보여 주는 장면 그림이다([그림 번호, 그때 강조할 할 일 번호(없으면 0)]). 그림은 scripts/build_guide.js가 catalog/guide/에 만든다.
+const GUIDE = [
+  { where: "이 사이트에서", title: "1. 디자인 선택", media: [[1, 1], [2, 2], [3, 3]], steps: [
+    "디자인마다 한 줄입니다. 줄을 <b>옆으로 넘겨</b> 여러 쪽의 모양을 봅니다.",
+    "마음에 드는 줄의 <b>이 디자인 선택</b>을 누릅니다.",
+    "아래의 <b>이 디자인으로 시작</b>을 누릅니다. 디자인은 나중에도 바꿀 수 있습니다." ] },
+  { where: "내 AI 채팅에서", out: true, title: "2. 지침 복사 및 AI 채팅 입력", media: [[1, 1], [2, 2], [3, 2], [4, 4]], steps: [
+    "<b>지침 복사</b>를 누릅니다. 이 사이트는 AI를 직접 부르지 않습니다.",
+    "<b>ChatGPT 열기</b>(또는 Claude, Gemini)를 눌러 새 대화에 지침을 <b>붙여 넣습니다</b>.",
+    "지침 아래에 <b>발표할 자료</b>(보고서, 회의록, 메모)를 붙이거나 파일로 올립니다.",
+    "<b>이 자료로 발표자료 내용을 만들어 줘</b>라고 적고 보냅니다." ] },
+  { where: "이 사이트로 돌아와서", title: "3. 결과 붙여넣기 및 확인", media: [[1, 1], [2, 2], [3, 3], [4, 4]], steps: [
+    "AI가 쓴 답을 <b>전체 복사</b>합니다(답 아래의 복사 단추).",
+    "이 사이트로 돌아와 <b>답을 받았어요</b>를 누르고 왼쪽 칸에 <b>붙여 넣습니다</b>.",
+    "오른쪽에 슬라이드가 바로 나옵니다. 휠로 내려 보며 확인합니다.",
+    "고칠 글자는 슬라이드에서 <b>눌러서 바로</b> 고칩니다." ] },
+  { where: "이 사이트에서", title: "4. 파일 내려받기", media: [[1, 0], [2, 1], [3, 2]], steps: [
+    "<b>PNG 내려받기</b>: 쪽마다 그림 한 장. 디자인이 그대로지만 고칠 수 없습니다.",
+    "<b>PPTX 내려받기</b>: PowerPoint에서 고칠 수 있습니다. 일부 모양이 달라질 수 있어 열어서 확인합니다.",
+    "파일은 내 브라우저 안에서 만들어집니다. 서버에 올라가지 않습니다." ] },
+];
+let gPage = 0, gTimer = 0;
+function showGuide(n) {
+  gPage = Math.max(0, Math.min(GUIDE.length - 1, n));
+  const g = GUIDE[gPage], last = gPage === GUIDE.length - 1;
+  $("gWhere").textContent = g.where; $("gWhere").className = "gwhere" + (g.out ? " out" : "");
+  $("gT").textContent = g.title;
+  $("gList").innerHTML = g.steps.map((s) => `<li><span>${s}</span></li>`).join("");
+  $("gDots").innerHTML = GUIDE.map((x, k) => `<button data-k="${k}" aria-label="${k + 1}쪽" aria-current="${k === gPage}"></button>`).join("");
+  $("gPrev").hidden = gPage === 0;
+  $("gNext").textContent = last ? "닫기" : "다음 →";
+  // 장면 그림을 겹쳐 놓고 2.2초마다 다음 것을 보인다. 그림을 누르면 바로 다음 장면으로 간다.
+  clearInterval(gTimer);
+  const m = g.media || [], box = $("gMedia");
+  box.hidden = !m.length;
+  if (!m.length) return;
+  box.innerHTML = m.map(([k]) => `<img alt="" src="guide/p${gPage + 1}-${k}.webp">`).join("") + `<div class="gbar">${m.map(() => "<i></i>").join("")}</div>`;
+  let k = -1;
+  const frame = () => {
+    k = (k + 1) % m.length;
+    box.querySelectorAll("img").forEach((im, n) => im.classList.toggle("on", n === k));
+    box.querySelectorAll(".gbar i").forEach((b, n) => b.classList.toggle("on", n === k));
+    [...$("gList").children].forEach((li, n) => li.classList.toggle("now", n + 1 === m[k][1]));
+  };
+  const play = () => { clearInterval(gTimer); gTimer = setInterval(frame, 2200); };
+  frame(); play();
+  box.onclick = () => { frame(); play(); };
+}
+$("help").addEventListener("click", () => { showGuide(0); $("guide").showModal(); $("gNext").focus(); });
+$("gPrev").addEventListener("click", () => showGuide(gPage - 1));
+$("gNext").addEventListener("click", () => (gPage === GUIDE.length - 1 ? $("guide").close() : showGuide(gPage + 1)));
+$("gX").addEventListener("click", () => $("guide").close());
+$("gDots").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showGuide(+b.dataset.k); });
+$("guide").addEventListener("click", (e) => { if (e.target === $("guide")) $("guide").close(); });
+$("guide").addEventListener("keydown", (e) => { if (e.key === "ArrowRight") showGuide(gPage + 1); else if (e.key === "ArrowLeft") showGuide(gPage - 1); });
+$("guide").addEventListener("close", () => clearInterval(gTimer));
 
 $("export").addEventListener("click", async () => {
   if (!(await askDownload("png"))) return;

@@ -60,6 +60,7 @@
 - `build_prompt.js` — 지침을 prompts/deck-prompt.md로 내보낸다. prompts/는 생성 결과다. lib/prompt.js나 레이아웃 양식을 고치면 다시 돌린다.
 - `lib/pptx.js` — PPTX 모드 변환기. 브라우저 전용이다(DOM을 읽는다). 그려진 슬라이드 문서를 훑어 상자(`box`), 글자(`textBox`), 선(`wires`), 아이콘(`icon`), 표(`table`), 배경(`background`)을 pptxgenjs 호출로 옮긴다. 1px = 1/120인치 = 0.6pt.
 - `lib/studio.js`, `studio.template.html` — 만들어 보기 화면(catalog/index.html, 서버의 첫 화면 `/`). 컨셉 목록은 catalog/catalog.html이고, catalog/try.html은 옛 주소라 첫 화면으로 넘기기만 한다. 한 파일 안에서 세 단계로 나뉜다(1 디자인 고르기: 디자인마다 견본을 옆으로 넘겨 보는 줄, 2 지침 복사: 복사해야 다음 단추가 열림, 3 붙여 넣고 확인하기: 왼쪽 JSON·오른쪽 미리보기). 단계는 `go(n)`으로 옮기고 주소 끝 `#3`으로 바로 갈 수 있다. 3단계 미리보기에서는 글자를 바로 고칠 수 있다. 그려진 요소의 글자(`**`·공백 뺀 것)가 JSON 값과 같으면 그 요소에 `data-ed`(값의 경로)를 달고, 누르면 그 자리를 편집칸으로 바꾼다. 저장 전에 `checkDeck`으로 그 쪽을 검사해 한도를 넘으면 저장하지 않는다. 값의 일부만 그리는 곳(쪽 번호, 숫자+단위 등)은 짝이 없어 고칠 수 없다. 디자인 고르기 카드는 thumb/의 WebP를 쓰고, 줄이 화면 가까이 오면 앞 5장만, 옆으로 넘기기 시작하면 나머지를 넣는다. lib의 slide·schema·themes·layouts·prompt·pptx 모듈과 예시 덱을 한 HTML에 넣어 브라우저에서 그대로 돌린다. 그래서 이 모듈들은 Node 전용 기능(fs, path 등)을 쓰지 않는다. pptxgenjs 번들은 vendor/에서 catalog/pptxgen.bundle.js로 복사해 따로 읽는다. build_catalog.js가 만든다(nocap으로도 된다). lib이나 예시를 고친 뒤에는 다시 만들어야 화면에 반영된다.
+- `build_guide.js` — 사용 방법 안내 창(1단계 제목 오른쪽 ? 단추, 4쪽)에 넣는 장면 그림을 만든다(catalog/guide/pN-K.webp, 960×540, 14장). lib/thumbs.js의 Chrome 연결(`openChrome`)로 실제 화면(catalog/index.html)을 조작하며 찍고, 누를 곳에 주황 동그라미를 그려 넣는다. 채팅 앱 장면은 특정 회사 화면이 아니라 이 파일에서 그린 중립적인 채팅 화면이다. 안내 창은 그림 여러 장을 2.2초마다 바꿔 보여 준다(GIF는 쓰지 않는다). 화면 모양을 고치면 `build_catalog.js nocap` 뒤에 다시 돌리고, 장면 수를 바꾸면 studio.template.html의 `GUIDE`(media)도 같이 고친다.
 - `serve.js` — 보기용 정적 서버. 모든 파일에 ETag와 Cache-Control: no-cache를 준다. 두 번째 방문부터는 304만 오가고, 견본을 다시 만들면 새로고침만으로 바로 보인다. `/`는 catalog/, `/out/`은 out/(build_deck.js 결과). 파일을 받아 저장하는 기능은 두지 않는다. 만들어 보기 화면의 PNG·PPTX 내려받기는 전부 브라우저 안에서 만든다(PNG는 그려진 문서를 SVG에 넣어 캔버스로 굽는다).
 
 글자 수 한도는 그 글자가 놓이는 상자의 폭과 글자 크기에서 나온 값이다. 좌표나 글자 크기를 바꾸면 lib/layouts.js의 한도도 같이 고친다.
@@ -74,6 +75,7 @@ node scripts/build_deck.js examples/mini-deck.json  # 덱 하나를 out/에 그�
 node scripts/build_deck.js examples/mini-deck.json c01      # 컨셉만 바꿔서
 node scripts/build_schemas.js                       # schemas/ 다시 내보내기
 node scripts/build_prompt.js                        # prompts/ 다시 내보내기
+node scripts/build_guide.js                         # 안내 창 장면 그림(catalog/guide/) 다시 찍기
 node scripts/serve.js                               # http://localhost:4173
 ```
 

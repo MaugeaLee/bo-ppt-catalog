@@ -10,6 +10,7 @@
     "deck": "node scripts/build_deck.js",
     "schemas": "node scripts/build_schemas.js",
     "prompt": "node scripts/build_prompt.js",
+    "guide": "node scripts/build_guide.js",
     "serve": "node scripts/serve.js"
   },
   "engines": {

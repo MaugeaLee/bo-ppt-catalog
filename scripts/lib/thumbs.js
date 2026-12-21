@@ -52,6 +52,7 @@ async function open() {
     ws.onmessage = (e) => { const m = JSON.parse(e.data); if (pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } };
     const call = (method, params) => new Promise((r) => { const id = ++seq; pending.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
     return {
+      call, // 다른 스크립트(build_guide.js)가 같은 Chrome으로 화면을 찍을 때 쓴다
       async shrink(pngs) {
         const srcs = pngs.map((f) => "data:image/png;base64," + fs.readFileSync(f).toString("base64"));
         const m = await call("Runtime.evaluate", { expression: `(${SHRINK})(${JSON.stringify(srcs)}, ${W}, ${H}, ${QUALITY})`, awaitPromise: true, returnByValue: true });
@@ -80,4 +81,4 @@ async function makeThumbs(jobs) {
 // PNG보다 오래됐거나 없는 것만 다시 만든다.
 const stale = (png, webp) => fs.existsSync(png) && (!fs.existsSync(webp) || fs.statSync(webp).mtimeMs < fs.statSync(png).mtimeMs);
 
-module.exports = { makeThumbs, stale };
+module.exports = { makeThumbs, stale, openChrome: open };
